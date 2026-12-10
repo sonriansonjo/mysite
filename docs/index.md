@@ -1,6 +1,6 @@
-# $Sonri$ $an$ $Sonjo$ 在额尼河畔
+# $\mathrm{Sonri}$ $\mathrm{an}$ $\mathrm{Sonjo}$ 在额尼河畔
 
-✨你好呀！欢迎来到 **$\mathbb{Sonri}$ $\mathbb{an}$ $\mathbb{Sonjo}$** 的个人网站，一个由**微笑**和**梦境**编织的数字花园~~
+✨你好呀！欢迎来到 **$\mathit{Sonri}$ $\mathit{an}$ $\mathit{Sonjo}$** 的个人网站，一个由**微笑**和**梦境**编织的数字花园~~
 
 ---
 
@@ -21,17 +21,70 @@
 
 ## **网站内容**
 
-**现代逻辑学习笔记**
+**现代逻辑学习笔记** 
 
 我正在学习现代逻辑，这里会适时整理并更新我的学习笔记，近期计划涵盖主题包括：
 
-- 形式科学方法（Methodology of Formal Sciences）
-- 素朴集合论（Naive Set Theory）
+- 策梅洛-弗兰克尔集合论（ZF Set Theory）
 - 命题逻辑（Propositional Logic）
 - 一阶逻辑（First-order Logic）
 - 命题模态逻辑（Modal Logic）
 - 交替时态逻辑（Alternating-time Temporal Logic）
 - 计算理论（Computation Theory）
+
+
+
+## 目前进度
+
+### 计算理论
+
+教材：西普赛（M. Sisper）《计算理论导引》（*Introduction to the Theory of Computation*）
+
+- [x] 第1章 正则语言
+
+- [ ] 第2章 上下文无关文法
+
+- [ ] 第3章 丘奇-图灵论题
+
+- [ ] 第4章 可判定性
+
+- [ ] 第5章 可归约性
+
+- [ ] 第6章 可计算性理论的高级专题
+
+- [ ] 第7章 时间复杂性
+
+- [ ] 第8章 空间复杂性
+
+- [ ] 第9章 难解性
+
+- [ ] 第10章 复杂性理论的高级专题
+
+
+
+### 公理集合论
+
+教材：坎宁安（D. Cunningham）《集合论入门》（*Set Theory: A First Course*）
+
+- [x] 第1章 导论
+
+- [ ] 第2章 基本集合构建公理与运算
+
+- [ ] 第3章 关系和函数
+
+- [ ] 第4章 自然数
+
+- [ ] 第5章 集合的大小
+
+- [ ] 第6章 超穷递归
+
+- [ ] 第7章 选择公理
+
+- [ ] 第8章 序数
+
+- [ ] 第9章 基数
+
+
 
 \-------------------------------------------
 
