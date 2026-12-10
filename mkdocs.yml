@@ -34,7 +34,7 @@ theme:
     logo: material/notebook-edit
 nav:
   - 首页: index.md 
-  - 形式科学方法论: 
+  - 逻辑学基本方法: 
     - 形式科学方法论/index.md
   - 集合论: 
     - 集合论/index.md   
@@ -73,6 +73,11 @@ markdown_extensions:
       generic: true
   - markdown_checklist.extension
   - footnotes
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
 extra_css:
   - https://tikzjax.com/v1/fonts.css
 extra_javascript:
