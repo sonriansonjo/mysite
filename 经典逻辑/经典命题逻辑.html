@@ -1538,14 +1538,14 @@
 </div>
 <p>约定 <span class="arithmatex">\([n]=\{1,2,..,n\}\)</span> </p>
 <h2 id="_2">形式语言<a class="headerlink" href="#_2" title="Permanent link">⚓︎</a></h2>
-<p><strong>定义1.1（初始符号集）</strong> 命题逻辑初始符号集 <span class="arithmatex">\(\Sigma=\Phi\cup\{\neg,\land,\lor,\to,\leftrightarrow,),(\}\)</span> .其中：</p>
+<p><strong>定义1.1（初始符号集）</strong> 命题逻辑初始符号集 <span class="arithmatex">\(\Sigma=\Phi\cup\{\neg,\land,\lor,\to,\leftrightarrow,(,)\}\)</span> .其中：</p>
 <ul>
-<li><span class="arithmatex">\(\Phi=\{p_n\mid n\in \mathbb{N}\}\)</span> 是可数无穷的原子命题集，其元素称为原子命题；</li>
+<li><span class="arithmatex">\(\Phi=\{p_n\mid n\in \mathbb{N}\}\)</span> 中元素 <span class="arithmatex">\(p_1,p_2,\ldots\)</span> 是可数无穷的原子命题集，其元素称为原子命题；</li>
 <li><span class="arithmatex">\(\neg,\land,\lor,\to,\leftrightarrow\)</span> 是（常见的）布尔联结词，其中 <span class="arithmatex">\(\neg\)</span> 是一元布尔联结词，<span class="arithmatex">\(\land,\lor,\to,\leftrightarrow\)</span> 是二元布尔联结词；</li>
-<li><span class="arithmatex">\(),(\)</span> 是标点符号。</li>
+<li><span class="arithmatex">\((,)\)</span> 是标点符号。</li>
 </ul>
 <p><strong>定义1.2（形式语言）</strong> </p>
-<p><strong>1. （生成规则）</strong> 命题逻辑形式语言 <span class="arithmatex">\(\mathcal{L}_0\)</span> 的公式由初始符号集 <span class="arithmatex">\(\Sigma=\Phi\cup\{\lnot,\land,\lor,\to,\leftrightarrow,),(\}\)</span> 和以下生成规则构成：</p>
+<p><strong>1. （递归定义）</strong> 命题逻辑形式语言 <span class="arithmatex">\(\mathcal{L}_0\)</span> 的公式由初始符号集 <span class="arithmatex">\(\Sigma=\Phi\cup\{\lnot,\land,\lor,\to,\leftrightarrow,(,)\}\)</span> 和以下生成规则构成：</p>
 <ul>
 <li>若 <span class="arithmatex">\(p\in\Phi\)</span> ，则 <span class="arithmatex">\(p\)</span> 是公式；</li>
 <li>若 <span class="arithmatex">\(\varphi\)</span> 是公式，则 <span class="arithmatex">\(\neg\varphi\)</span> 是公式；</li>
@@ -1688,17 +1688,18 @@
 <p>中缀表达法：将二元联结词写在它所联结的两个子公式间，如 <span class="arithmatex">\((\varphi\land\psi)\)</span>，这种表达法容易阅读，但是长串公式必须在联结词的辖域上增加括号以消除歧义。</p>
 </li>
 <li>
-<p>前缀表达法：将二元联结词写在它所联结的两个子公式前，如 <span class="arithmatex">\(\land\varphi\psi\)</span>，这种表达法不会面临优先级问题，长串公式没有歧义，从而无需括号。<strong>波兰式</strong>就采用前缀表达法，此外<span class="arithmatex">\(\lnot,\land,\lor,\to,\leftrightarrow\)</span> 分别使用 <span class="arithmatex">\(N,K,A,C,E\)</span> 表示，如 <span class="arithmatex">\(\land\varphi\psi\)</span> 波兰式表示为<span class="arithmatex">\(K\varphi\psi\)</span>.</p>
+<p>前缀表达法：将二元联结词写在它所联结的两个子公式前，如 <span class="arithmatex">\(\land\varphi\psi\)</span>，这种表达法不会面临优先级问题，长串公式没有歧义，从而无需括号。<strong>波兰式</strong>就采用前缀表达法，此外<span class="arithmatex">\(\lnot,\land,\lor,\to,\leftrightarrow\)</span> 分别使用 <span class="arithmatex">\(N,K,A,C,E\)</span> 表示，如 <span class="arithmatex">\(\land\varphi\psi\)</span> 的波兰式表示为<span class="arithmatex">\(K\varphi\psi\)</span>.</p>
 </li>
 <li>
 <p>后缀表达法：将二元联结词写在它所联结的两个子公式后，如 <span class="arithmatex">\(\varphi\psi\land\)</span>，和前缀表达法一样，长串公式也没有歧义。</p>
 </li>
 </ul>
-<p>所以，初始符号集中标点符号 <span class="arithmatex">\(\{),(\}\)</span> 是不必要的，我们可以采用前缀表达法或后缀表达法，再将中缀表达法和标点符号作为方便记号用前缀或后缀表达法定义。</p>
+<p>所以，初始符号集中标点符号 <span class="arithmatex">\(\{(,)\}\)</span> 是不必要的，我们可以采用前缀表达法或后缀表达法，再将中缀表达法和标点符号作为方便记号用前缀或后缀表达法定义。</p>
 <p><strong>注记1.10（永真与永假）</strong> 永真（<span class="arithmatex">\(\top\)</span>）和永假（<span class="arithmatex">\(\bot\)</span>）是两个零元真值联结词，是可选的初始符号，也可分别作为重言式和矛盾式的简写，比如如下常见的定义方式：</p>
 <ul>
-<li><span class="arithmatex">\(\top:=p\lor\neg p\)</span>；</li>
-<li><span class="arithmatex">\(\bot:=p\land\neg p\)</span>.</li>
+<li><span class="arithmatex">\(\top:=p\lor\neg p\)</span>，<span class="arithmatex">\(\bot:=\neg\top\)</span>；</li>
+<li><span class="arithmatex">\(\bot:=p\land\neg p\)</span>，<span class="arithmatex">\(\top:=\bot\to\bot\)</span>；</li>
+<li>……</li>
 </ul>
 <h2 id="_3">真值语义<a class="headerlink" href="#_3" title="Permanent link">⚓︎</a></h2>
 <h3 id="_4">真值函数与语义后承<a class="headerlink" href="#_4" title="Permanent link">⚓︎</a></h3>
