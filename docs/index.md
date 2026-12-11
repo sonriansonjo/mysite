@@ -1,6 +1,6 @@
 # $\mathrm{Sonri}$ $\mathrm{an}$ $\mathrm{Sonjo}$ 在额尼河畔
 
-✨你好呀！欢迎来到 **$\mathit{Sonri}$ $\mathit{an}$ $\mathit{Sonjo}$** 的个人网站，一个由**微笑**和**梦境**编织的数字花园~~
+✨你好呀！欢迎来到 **$\mathcal{Sonri}$ $\mathcal{an}$ $\mathcal{Sonjo}$** 的个人网站，一个由**微笑**和**梦境**编织的数字花园~~
 
 ---
 
@@ -32,8 +32,6 @@
 - 交替时态逻辑（Alternating-time Temporal Logic）
 - 计算理论（Computation Theory）
 
-
-
 ## 目前进度
 
 ### 计算理论
@@ -60,8 +58,6 @@
 
 - [ ] 第10章 复杂性理论的高级专题
 
-
-
 ### 公理集合论
 
 教材：坎宁安（D. Cunningham）《集合论入门》（*Set Theory: A First Course*）
@@ -83,8 +79,6 @@
 - [ ] 第8章 序数
 
 - [ ] 第9章 基数
-
-
 
 \-------------------------------------------
 
