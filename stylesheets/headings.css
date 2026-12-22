@@ -1,0 +1,59 @@
+/*
+ * 文档正文的标题层级颜色（H1 到 H6）。
+ * 与 Material 的明暗配色共用 data-md-color-scheme；所有颜色对正文背景的
+ * 对比度均不低于 WCAG AA。只改文字颜色和 H1 的装饰线，不改字号与间距。
+ */
+
+:root {
+  --doc-heading-1: #00695c;
+  --doc-heading-2: #0060a8;
+  --doc-heading-3: #5c3d99;
+  --doc-heading-4: #9b3d6b;
+  --doc-heading-5: #8a6512;
+  --doc-heading-6: #51636f;
+}
+
+[data-md-color-scheme="slate"] {
+  --doc-heading-1: #80cbc4;
+  --doc-heading-2: #90caf9;
+  --doc-heading-3: #b39ddb;
+  --doc-heading-4: #f48fb1;
+  --doc-heading-5: #ffd54f;
+  --doc-heading-6: #b0bec5;
+}
+
+.md-typeset h1 {
+  color: var(--doc-heading-1);
+  padding-bottom: 0.45rem;
+  background-image: linear-gradient(90deg, var(--doc-heading-1), var(--doc-heading-2));
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  background-size: 4.5rem 0.14rem;
+}
+
+.md-typeset h2 {
+  color: var(--doc-heading-2);
+  padding-bottom: 0.25rem;
+  border-bottom: 0.08rem dashed var(--doc-heading-2);
+}
+
+.md-typeset h3 {
+  color: var(--doc-heading-3);
+}
+
+.md-typeset h4 {
+  color: var(--doc-heading-4);
+}
+
+.md-typeset h5 {
+  color: var(--doc-heading-5);
+}
+
+.md-typeset h6 {
+  color: var(--doc-heading-6);
+}
+
+/* 让标题悬停时出现的链接符号也跟随该级标题的颜色。 */
+.md-typeset :is(h1, h2, h3, h4, h5, h6) > .headerlink {
+  color: currentcolor;
+}
