@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="https://tikzjax.com/v1/fonts.css">
     
+      <link rel="stylesheet" href="../stylesheets/admonitions.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1463,7 +1465,7 @@
 </li>
 <li>
 <p>演绎推理是：</p>
-</li>
+<ol>
 <li>
 <p>自反的  <span class="arithmatex">\(\{\varphi\}\vdash \varphi\)</span></p>
 </li>
@@ -1472,6 +1474,8 @@
 </li>
 <li>
 <p>传递的<span class="arithmatex">\(\Gamma\vdash \Delta\text{ &amp; } \Gamma,\Delta\vdash \varphi\Rightarrow \Gamma\vdash\varphi\)</span></p>
+</li>
+</ol>
 </li>
 </ul>
 <h3 id="_9">表层信息与深层信息<a class="headerlink" href="#_9" title="Permanent link">⚓︎</a></h3>
@@ -1547,7 +1551,7 @@
 <ol>
 <li>
 <p>逻辑系统包括：</p>
-</li>
+<ul>
 <li>
 <p>语法系统：符号+良构公式形成规则</p>
 </li>
@@ -1557,9 +1561,11 @@
 <li>
 <p>推演系统：公理+推演规则</p>
 </li>
+</ul>
+</li>
 <li>
 <p>抽象结构包括：</p>
-</li>
+<ul>
 <li>
 <p>论域：一个集合，其元素是个体。</p>
 </li>
@@ -1572,26 +1578,32 @@
 <li>
 <p>个体</p>
 </li>
+</ul>
+</li>
 </ol>
 <h3 id="_15">研究步骤<a class="headerlink" href="#_15" title="Permanent link">⚓︎</a></h3>
 <ol>
 <li>
 <p>构造一个逻辑系统或抽象结构【定义】</p>
-</li>
+<ul>
 <li>
 <p>由各种对象组成</p>
 </li>
 <li>
 <p>使用定义的方法</p>
 </li>
+</ul>
+</li>
 <li>
 <p>构建关于这个逻辑系统或抽象结构的元理论【证明】</p>
-</li>
+<ul>
 <li>
 <p>由关于对象的陈述（即命题）构建</p>
 </li>
 <li>
 <p>使用演绎证明的方法</p>
+</li>
+</ul>
 </li>
 <li>
 <p>做出解释说明【注记】</p>
@@ -1602,21 +1614,25 @@
 <ol>
 <li>
 <p>约定初始对象/符号</p>
-</li>
+<ul>
 <li>
 <p>简单约定</p>
 </li>
 <li>
 <p>通过公理隐性定义，被定义的概念即满足公理描述的对象。</p>
 </li>
+</ul>
+</li>
 <li>
 <p>基于初始对象造定义其他对象</p>
-</li>
+<ul>
 <li>
 <p>显式定义：通过等式或等值式引入新概念。</p>
 </li>
 <li>
 <p>归纳定义：归纳基始+归纳步骤+最小封闭性。</p>
+</li>
+</ul>
 </li>
 </ol>
 <p>例子：为了便于理解定义，有时会在定义后提列举一些满足定义条件的对象作为例子。</p>
@@ -1664,6 +1680,27 @@
 
 
 
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="最后更新">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月23日 07:38:53 CST">2026年12月23日</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
 
 
 

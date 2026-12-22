@@ -51,6 +51,8 @@
     
       <link rel="stylesheet" href="https://tikzjax.com/v1/fonts.css">
     
+      <link rel="stylesheet" href="../../stylesheets/admonitions.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1135,13 +1137,17 @@
 
 
 <h1 id="_1">形式语言<a class="headerlink" href="#_1" title="Permanent link">⚓︎</a></h1>
-<p><strong>定义1.1（初始符号集）</strong> 命题逻辑初始符号集 <span class="arithmatex">\(\Sigma=\Phi\cup\{\neg,\land,\lor,\to,\leftrightarrow,(,)\}\)</span> .其中：</p>
+<div class="admonition definition" id="def-1-1">
+<p class="admonition-title">定义1.1（初始符号集）</p>
+<p>命题逻辑初始符号集 <span class="arithmatex">\(\Sigma=\Phi\cup\{\neg,\land,\lor,\to,\leftrightarrow,(,)\}\)</span> .其中：</p>
 <ul>
 <li><span class="arithmatex">\(\Phi=\{p_n\mid n\in \mathbb{N}\}\)</span> 中元素 <span class="arithmatex">\(p_1,p_2,\ldots\)</span> 是可数无穷的原子命题集，其元素称为原子命题；</li>
 <li><span class="arithmatex">\(\neg,\land,\lor,\to,\leftrightarrow\)</span> 是（常见的）布尔联结词，其中 <span class="arithmatex">\(\neg\)</span> 是一元布尔联结词，<span class="arithmatex">\(\land,\lor,\to,\leftrightarrow\)</span> 是二元布尔联结词；</li>
 <li><span class="arithmatex">\((,)\)</span> 是标点符号。</li>
 </ul>
-<p><strong>定义1.2（形式语言）</strong> </p>
+</div>
+<div class="admonition definition" id="def-1-2">
+<p class="admonition-title">定义1.2（形式语言）</p>
 <p><strong>1. （递归定义）</strong> 命题逻辑形式语言 <span class="arithmatex">\(\mathcal{L}_0\)</span> 的公式由初始符号集 <span class="arithmatex">\(\Sigma=\Phi\cup\{\lnot,\land,\lor,\to,\leftrightarrow,(,)\}\)</span> 和以下生成规则构成：</p>
 <ul>
 <li>若 <span class="arithmatex">\(p\in\Phi\)</span> ，则 <span class="arithmatex">\(p\)</span> 是公式；</li>
@@ -1207,7 +1213,10 @@
 </li>
 </ul>
 <p>字符串 <span class="arithmatex">\(\varepsilon\in\Sigma^{*}\)</span> 是公式，当且仅当存在公式构造序列 <span class="arithmatex">\(\langle\varepsilon_1,\varepsilon_2,...,\varepsilon_n,\varepsilon\rangle\)</span>.</p>
-<p><strong>定理1.3（结构归纳法）</strong> 对任意公式 <span class="arithmatex">\(\varphi\in\mathcal{L}_0\)</span>，<span class="arithmatex">\(\varphi\)</span> 具有性质 <span class="arithmatex">\(P\)</span> 当且仅当：</p>
+</div>
+<div class="admonition theorem" id="thm-1-3">
+<p class="admonition-title">定理1.3（结构归纳法）</p>
+<p>对任意公式 <span class="arithmatex">\(\varphi\in\mathcal{L}_0\)</span>，<span class="arithmatex">\(\varphi\)</span> 具有性质 <span class="arithmatex">\(P\)</span> 当且仅当：</p>
 <ol>
 <li>对任意公式  <span class="arithmatex">\(\varphi\in\Phi\)</span> ，<span class="arithmatex">\(\varphi\)</span> 具有性质 <span class="arithmatex">\(P\)</span> ；并且</li>
 <li>对任意公式  <span class="arithmatex">\(\varphi\in\mathcal{L}_0\)</span>，若 <span class="arithmatex">\(\varphi\)</span> 具有性质 <span class="arithmatex">\(P\)</span>，则 <span class="arithmatex">\(\neg\varphi\)</span> 具有性质 <span class="arithmatex">\(P\)</span> ；并且</li>
@@ -1216,7 +1225,10 @@
 <li>对任意公式 <span class="arithmatex">\(\varphi_1,\varphi_2\in\mathcal{L}_0\)</span>，若 <span class="arithmatex">\(\varphi_1,\varphi_2\)</span> 具有性质 <span class="arithmatex">\(P\)</span>，则 <span class="arithmatex">\((\varphi_1\to\varphi_2)\)</span>具有性质 <span class="arithmatex">\(P\)</span>；并且</li>
 <li>对任意公式 <span class="arithmatex">\(\varphi_1,\varphi_2\in\mathcal{L}_0\)</span>，若 <span class="arithmatex">\(\varphi_1,\varphi_2\)</span> 具有性质 <span class="arithmatex">\(P\)</span>，则 <span class="arithmatex">\((\varphi_1\leftrightarrow\varphi_2)\)</span>具有性质 <span class="arithmatex">\(P\)</span>.</li>
 </ol>
-<p><strong>定理1.4（唯一可读性）</strong> 任意公式 <span class="arithmatex">\(\varphi\in\mathcal{L}_0\)</span> 恰好满足以下情形之一：</p>
+</div>
+<div class="admonition theorem" id="thm-1-4">
+<p class="admonition-title">定理1.4（唯一可读性）</p>
+<p>任意公式 <span class="arithmatex">\(\varphi\in\mathcal{L}_0\)</span> 恰好满足以下情形之一：</p>
 <ul>
 <li><span class="arithmatex">\(\varphi\in\Phi\)</span>；</li>
 <li>存在唯一 <span class="arithmatex">\(\psi\in\mathcal{L}_0\)</span>，使得 <span class="arithmatex">\(\varphi=\neg\psi\)</span>；</li>
@@ -1225,15 +1237,23 @@
 <li>存在唯一 <span class="arithmatex">\(\varphi_1,\varphi_2\in\mathcal{L}_0\)</span>，使得 <span class="arithmatex">\(\varphi=(\varphi_1\to\varphi_2)\)</span>；</li>
 <li>存在唯一 <span class="arithmatex">\(\varphi_1,\varphi_2\in\mathcal{L}_0\)</span>，使得 <span class="arithmatex">\(\varphi=(\varphi_1\leftrightarrow\varphi_2)\)</span>.</li>
 </ul>
-<p><strong>记号1.5（括号省略）</strong>  为书写简便，在不引起歧义时省略部分括号。约定如下：</p>
+</div>
+<div class="admonition definition" id="notation-1-5">
+<p class="admonition-title">记号1.5（括号省略）</p>
+<p>为书写简便，在不引起歧义时省略部分括号。约定如下：</p>
 <ol>
 <li>最外层括号可省略； </li>
 <li>联结词优先级从高到低为：<span class="arithmatex">\(\neg\)</span> <span class="arithmatex">\(\succ\)</span> <span class="arithmatex">\(\land\)</span> <span class="arithmatex">\(\succ\)</span> <span class="arithmatex">\(\lor\)</span> <span class="arithmatex">\(\succ\)</span> <span class="arithmatex">\(\to\)</span> <span class="arithmatex">\(\succ\)</span> <span class="arithmatex">\(\leftrightarrow\)</span> ；</li>
-<li>结合省略约定：</li>
+<li>结合省略约定：<ul>
 <li><span class="arithmatex">\(\land,\lor\)</span> 左结合；</li>
 <li><span class="arithmatex">\(\to\)</span> 右结合。</li>
+</ul>
+</li>
 </ol>
-<p><strong>定义1.6（原子命题出现）</strong> 对任意公式 <span class="arithmatex">\(\varphi\in\mathcal{L}_0\)</span>，其出现的原子命题集 <span class="arithmatex">\(\mathrm{Var}(\varphi)\)</span> 递归定义如下：</p>
+</div>
+<div class="admonition definition" id="def-1-6">
+<p class="admonition-title">定义1.6（原子命题出现）</p>
+<p>对任意公式 <span class="arithmatex">\(\varphi\in\mathcal{L}_0\)</span>，其出现的原子命题集 <span class="arithmatex">\(\mathrm{Var}(\varphi)\)</span> 递归定义如下：</p>
 <ul>
 <li><span class="arithmatex">\(\mathrm{Var}(p):=\{p\}\)</span>；</li>
 <li><span class="arithmatex">\(\mathrm{Var}(\neg\varphi):=\mathrm{Var}(\varphi)\)</span>；</li>
@@ -1242,7 +1262,10 @@
 <li><span class="arithmatex">\(\mathrm{Var}((\varphi\to\psi)):=\mathrm{Var}(\varphi)\cup\mathrm{Var}(\psi)\)</span>；</li>
 <li><span class="arithmatex">\(\mathrm{Var}((\varphi\leftrightarrow\psi)):=\mathrm{Var}(\varphi)\cup\mathrm{Var}(\psi)\)</span>.</li>
 </ul>
-<p><strong>定义1.7（子公式）</strong> 对任意公式 <span class="arithmatex">\(\varphi\in\mathcal{L}_0\)</span>，其子公式集 <span class="arithmatex">\(\mathrm{Sub}(\varphi)\)</span> 递归定义如下：</p>
+</div>
+<div class="admonition definition" id="def-1-7">
+<p class="admonition-title">定义1.7（子公式）</p>
+<p>对任意公式 <span class="arithmatex">\(\varphi\in\mathcal{L}_0\)</span>，其子公式集 <span class="arithmatex">\(\mathrm{Sub}(\varphi)\)</span> 递归定义如下：</p>
 <ul>
 <li>
 <p>若 <span class="arithmatex">\(p\in\Phi\)</span>，则 <span class="arithmatex">\(\mathrm{Sub}(p):=\{p\}\)</span>；</p>
@@ -1264,7 +1287,10 @@
 </li>
 </ul>
 <p>若 <span class="arithmatex">\(\psi\in\mathrm{Sub}(\varphi)\)</span> 且 <span class="arithmatex">\(\psi\ne\varphi\)</span>，则称 <span class="arithmatex">\(\psi\)</span> 为 <span class="arithmatex">\(\varphi\)</span> 的<strong>真子公式</strong>。真子公式集 <span class="arithmatex">\(\mathrm{Sub}^-(\varphi)=\mathrm{Sub}(\varphi)\setminus\{\varphi\}\)</span>.</p>
-<p><strong>定义1.8（子公式的排列）</strong> 任给公式 <span class="arithmatex">\(\varphi\in\mathcal{L}_0\)</span> ，令 <span class="arithmatex">\(m:=|\mathrm{Var}(\varphi)|\)</span> <span class="arithmatex">\(n:=|\mathrm{Sub}(\varphi)|\)</span>，该公式的子公式构成的 <span class="arithmatex">\(n\)</span> 元序列 <span class="arithmatex">\((\psi_1,\ldots,\psi_n)\)</span> 是<strong>按顺序排列的</strong>，满足：</p>
+</div>
+<div class="admonition definition" id="def-1-8">
+<p class="admonition-title">定义1.8（子公式的排列）</p>
+<p>任给公式 <span class="arithmatex">\(\varphi\in\mathcal{L}_0\)</span> ，令 <span class="arithmatex">\(m:=|\mathrm{Var}(\varphi)|\)</span> <span class="arithmatex">\(n:=|\mathrm{Sub}(\varphi)|\)</span>，该公式的子公式构成的 <span class="arithmatex">\(n\)</span> 元序列 <span class="arithmatex">\((\psi_1,\ldots,\psi_n)\)</span> 是<strong>按顺序排列的</strong>，满足：</p>
 <ul>
 <li>
 <p>对每个 <span class="arithmatex">\(i\in[n]\)</span>， <span class="arithmatex">\(\psi_i\in\mathrm{Sub}(\varphi)\)</span> ；</p>
@@ -1279,7 +1305,10 @@
 <p><span class="arithmatex">\(\{\psi_i\mid i\in[m]\}=\mathrm{Var}(\varphi)\)</span></p>
 </li>
 </ul>
-<p><strong>注记1.9（表达法）</strong> 表达法是指表示公式的方法，同一个公式可以有不同的表达方式，不同表达方式之间可相互定义。关于二元联结词<span class="arithmatex">\(\land,\lor,\to,\leftrightarrow\)</span> ：</p>
+</div>
+<div class="admonition remark" id="rem-1-9">
+<p class="admonition-title">注记1.9（表达法）</p>
+<p>表达法是指表示公式的方法，同一个公式可以有不同的表达方式，不同表达方式之间可相互定义。关于二元联结词<span class="arithmatex">\(\land,\lor,\to,\leftrightarrow\)</span> ：</p>
 <ul>
 <li>
 <p>中缀表达法：将二元联结词写在它所联结的两个子公式间，如 <span class="arithmatex">\((\varphi\land\psi)\)</span>，这种表达法容易阅读，但是长串公式必须在联结词的辖域上增加括号以消除歧义。</p>
@@ -1292,12 +1321,16 @@
 </li>
 </ul>
 <p>所以，初始符号集中标点符号 <span class="arithmatex">\(\{(,)\}\)</span> 是不必要的，我们可以采用前缀表达法或后缀表达法，再将中缀表达法和标点符号作为方便记号用前缀或后缀表达法定义。</p>
-<p><strong>注记1.10（永真与永假）</strong> 永真（<span class="arithmatex">\(\top\)</span>）和永假（<span class="arithmatex">\(\bot\)</span>）是两个零元真值联结词，是可选的初始符号，也可分别作为重言式和矛盾式的简写，比如如下常见的定义方式：</p>
+</div>
+<div class="admonition remark" id="rem-1-10">
+<p class="admonition-title">注记1.10（永真与永假）</p>
+<p>永真（<span class="arithmatex">\(\top\)</span>）和永假（<span class="arithmatex">\(\bot\)</span>）是两个零元真值联结词，是可选的初始符号，也可分别作为重言式和矛盾式的简写，比如如下常见的定义方式：</p>
 <ul>
 <li><span class="arithmatex">\(\top:=p\lor\neg p\)</span>，<span class="arithmatex">\(\bot:=\neg\top\)</span>；</li>
 <li><span class="arithmatex">\(\bot:=p\land\neg p\)</span>，<span class="arithmatex">\(\top:=\bot\to\bot\)</span>；</li>
 <li>……</li>
 </ul>
+</div>
 
 
 
@@ -1305,6 +1338,27 @@
 
 
 
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="最后更新">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月23日 07:38:53 CST">2026年12月23日</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
 
 
 

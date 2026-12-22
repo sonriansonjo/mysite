@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="https://tikzjax.com/v1/fonts.css">
     
+      <link rel="stylesheet" href="../stylesheets/admonitions.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1449,7 +1451,9 @@
 <p>对于字母表 <span class="arithmatex">\(\Sigma\)</span> ，字符串 <span class="arithmatex">\(w=w_1w_2\ldots w_n\in\Sigma^*\)</span> 是字母表 <span class="arithmatex">\(\Sigma\)</span> 上的有穷序列，语言 <span class="arithmatex">\(L\subseteq \Sigma^*\)</span> 是字符串集的子集，<span class="arithmatex">\(\varepsilon\)</span> 表示空字符串，<span class="arithmatex">\(\wp(A)\)</span> 表示集合 <span class="arithmatex">\(A\)</span> 的幂集。对于字符串 <span class="arithmatex">\(s\)</span>，<span class="arithmatex">\(|s|\)</span> 表示其长度，<span class="arithmatex">\(s^0=\varepsilon\)</span>，<span class="arithmatex">\(s^{i+1}=s^is\)</span>。<span class="arithmatex">\(n:=\{i\in\mathbb{N}\mid i&lt;n\}\)</span>，<span class="arithmatex">\([n]:=\{i+1\mid i\in \mathbb{N}\text{ 并且 } i&lt;n\}\)</span>。有时记 <span class="arithmatex">\([n]^-:=n\)</span>.</p>
 <h2 id="_3">正则语言<a class="headerlink" href="#_3" title="Permanent link">⚓︎</a></h2>
 <h3 id="_4">确定型有穷自动机<a class="headerlink" href="#_4" title="Permanent link">⚓︎</a></h3>
-<p><strong>定义1.1（确定型有穷自动机，DFA）</strong> 确定型有穷自动机是一个五元组 <span class="arithmatex">\(M=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> ，其中：</p>
+<div class="admonition definition" id="def-1-1">
+<p class="admonition-title">定义1.1（确定型有穷自动机，DFA）</p>
+<p>确定型有穷自动机是一个五元组 <span class="arithmatex">\(M=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> ，其中：</p>
 <ul>
 <li>
 <p><span class="arithmatex">\(Q\)</span> 是有穷的状态集；</p>
@@ -1467,7 +1471,10 @@
 <p><span class="arithmatex">\(F\subseteq Q\)</span> 是终结状态集.</p>
 </li>
 </ul>
-<p><strong>定义1.2（DFA计算）</strong> 给定确定型有穷自动机 <span class="arithmatex">\(M=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> ，对于任意的有穷字符串 <span class="arithmatex">\(w=w_1w_2\ldots w_n\in\Sigma^*\)</span> （其中对于任意<span class="arithmatex">\(i\in[n]\)</span>，<span class="arithmatex">\(w_i\in\Sigma\)</span>），称<strong>确定型有穷自动机 <span class="arithmatex">\(M\)</span> 接受 <span class="arithmatex">\(w\)</span></strong> <span class="arithmatex">\(:\iff\)</span> 存在状态转移序列 <span class="arithmatex">\(\lambda=r_0r_1\ldots r_n\in Q^*\)</span> 满足：</p>
+</div>
+<div class="admonition definition" id="def-1-2">
+<p class="admonition-title">定义1.2（DFA计算）</p>
+<p>给定确定型有穷自动机 <span class="arithmatex">\(M=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> ，对于任意的有穷字符串 <span class="arithmatex">\(w=w_1w_2\ldots w_n\in\Sigma^*\)</span> （其中对于任意<span class="arithmatex">\(i\in[n]\)</span>，<span class="arithmatex">\(w_i\in\Sigma\)</span>），称<strong>确定型有穷自动机 <span class="arithmatex">\(M\)</span> 接受 <span class="arithmatex">\(w\)</span></strong> <span class="arithmatex">\(:\iff\)</span> 存在状态转移序列 <span class="arithmatex">\(\lambda=r_0r_1\ldots r_n\in Q^*\)</span> 满足：</p>
 <ol>
 <li>
 <p><span class="arithmatex">\(r_0=q_0\)</span>；</p>
@@ -1480,7 +1487,10 @@
 </li>
 </ol>
 <p>确定型有穷自动机 <span class="arithmatex">\(M\)</span> 的语言 <span class="arithmatex">\(L(M):=\{w\in\Sigma^*\mid M\text{ 接受 }w\}\)</span>. 确定型有穷自动机 <span class="arithmatex">\(M\)</span> 识别语言 <span class="arithmatex">\(L\)</span> <span class="arithmatex">\(:\iff\)</span> <span class="arithmatex">\(L=L(M)\)</span>.</p>
-<p><strong>定义1.3（扩展转移函数与识别语言）</strong> 给定DFA转移函数 <span class="arithmatex">\(\delta\)</span>，扩展转移函数 <span class="arithmatex">\(\hat\delta:Q\times\Sigma^*\longrightarrow Q\)</span> 递归定义如下：</p>
+</div>
+<div class="admonition definition" id="def-1-3">
+<p class="admonition-title">定义1.3（扩展转移函数与识别语言）</p>
+<p>给定DFA转移函数 <span class="arithmatex">\(\delta\)</span>，扩展转移函数 <span class="arithmatex">\(\hat\delta:Q\times\Sigma^*\longrightarrow Q\)</span> 递归定义如下：</p>
 <ol>
 <li>
 <p><span class="arithmatex">\(\hat\delta(q,\varepsilon):=q\)</span>；</p>
@@ -1488,11 +1498,19 @@
 <li>
 <p><span class="arithmatex">\(\hat\delta(q,wa):=\delta(\hat\delta(q,w),a)\)</span>，其中 <span class="arithmatex">\(w\in\Sigma^*\)</span>，<span class="arithmatex">\(a\in\Sigma\)</span>.</p>
 </li>
-<li>以下等式成立：<span class="arithmatex">\(L(M)=\{w\in\Sigma^*\mid\hat\delta(q_0,w)\in F\}\)</span>.</li>
 </ol>
-<p><strong>定义1.4（正则语言）</strong> 语言 <span class="arithmatex">\(L\)</span> 是正则语言 <span class="arithmatex">\(:\iff\)</span> 存在确定型有穷自动机 <span class="arithmatex">\(M\)</span> 使得 <span class="arithmatex">\(L=L(M)\)</span>.</p>
+<ul>
+<li>以下等式成立：<span class="arithmatex">\(L(M)=\{w\in\Sigma^*\mid\hat\delta(q_0,w)\in F\}\)</span>.</li>
+</ul>
+</div>
+<div class="admonition definition" id="def-1-4">
+<p class="admonition-title">定义1.4（正则语言）</p>
+<p>语言 <span class="arithmatex">\(L\)</span> 是正则语言 <span class="arithmatex">\(:\iff\)</span> 存在确定型有穷自动机 <span class="arithmatex">\(M\)</span> 使得 <span class="arithmatex">\(L=L(M)\)</span>.</p>
+</div>
 <h3 id="_5">非确定型有穷自动机<a class="headerlink" href="#_5" title="Permanent link">⚓︎</a></h3>
-<p><strong>定义1.5（非确定型有穷自动机，NFA）</strong>  非确定型有穷自动机是一个五元组 <span class="arithmatex">\(M=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> ，其中：</p>
+<div class="admonition definition" id="def-1-5">
+<p class="admonition-title">定义1.5（非确定型有穷自动机，NFA）</p>
+<p>非确定型有穷自动机是一个五元组 <span class="arithmatex">\(M=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> ，其中：</p>
 <ul>
 <li>
 <p><span class="arithmatex">\(Q\)</span> 是有穷的状态集；</p>
@@ -1510,7 +1528,10 @@
 <p><span class="arithmatex">\(F\subseteq Q\)</span> 是终结状态集.</p>
 </li>
 </ul>
-<p><strong>定义1.6（删除 <span class="arithmatex">\(\varepsilon\)</span> 同态）</strong> 给定字母表 <span class="arithmatex">\(\Sigma\)</span>，删除 <span class="arithmatex">\(\varepsilon\)</span> 同态 <span class="arithmatex">\(h:\Sigma_\varepsilon^*\longrightarrow\Sigma^*\)</span> 递归定义如下：</p>
+</div>
+<div class="admonition definition" id="def-1-6">
+<p class="admonition-title">定义1.6（删除 <span class="arithmatex">\(\varepsilon\)</span> 同态）</p>
+<p>给定字母表 <span class="arithmatex">\(\Sigma\)</span>，删除 <span class="arithmatex">\(\varepsilon\)</span> 同态 <span class="arithmatex">\(h:\Sigma_\varepsilon^*\longrightarrow\Sigma^*\)</span> 递归定义如下：</p>
 <ol>
 <li>
 <p><span class="arithmatex">\(h(\varepsilon):=\varepsilon\)</span>；</p>
@@ -1519,7 +1540,10 @@
 <p><span class="arithmatex">\(h(xa):=\begin{cases}h(x)&amp;a=\varepsilon;\\h(x)a &amp;a\not=\varepsilon.\end{cases}\)</span></p>
 </li>
 </ol>
-<p><strong>定义1.7（NFA计算）</strong>给定非确定型有穷自动机 <span class="arithmatex">\(M=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> ，对于任意的有穷字符串 <span class="arithmatex">\(w=w_1w_2\ldots w_m\in\Sigma^*\)</span>（其中对于任意<span class="arithmatex">\(i\in[m]\)</span>，<span class="arithmatex">\(w_i\in\Sigma\)</span>），称<strong>非确定型有穷自动机 <span class="arithmatex">\(M\)</span> 接受 <span class="arithmatex">\(w\)</span></strong>  <span class="arithmatex">\(:\iff\)</span> 存在有穷字符串 <span class="arithmatex">\(\sigma=\sigma_1\sigma_2\ldots\sigma_n\in\Sigma_\varepsilon^*\)</span>（其中对于任意<span class="arithmatex">\(i\in[n]\)</span>，<span class="arithmatex">\(\sigma_i\in\Sigma_\varepsilon\)</span>）和状态转移序列 <span class="arithmatex">\(\lambda=r_0r_1\ldots r_n\in Q^*\)</span> 满足：</p>
+</div>
+<div class="admonition definition" id="def-1-7">
+<p class="admonition-title">定义1.7（NFA计算）</p>
+<p>给定非确定型有穷自动机 <span class="arithmatex">\(M=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> ，对于任意的有穷字符串 <span class="arithmatex">\(w=w_1w_2\ldots w_m\in\Sigma^*\)</span>（其中对于任意<span class="arithmatex">\(i\in[m]\)</span>，<span class="arithmatex">\(w_i\in\Sigma\)</span>），称<strong>非确定型有穷自动机 <span class="arithmatex">\(M\)</span> 接受 <span class="arithmatex">\(w\)</span></strong>  <span class="arithmatex">\(:\iff\)</span> 存在有穷字符串 <span class="arithmatex">\(\sigma=\sigma_1\sigma_2\ldots\sigma_n\in\Sigma_\varepsilon^*\)</span>（其中对于任意<span class="arithmatex">\(i\in[n]\)</span>，<span class="arithmatex">\(\sigma_i\in\Sigma_\varepsilon\)</span>）和状态转移序列 <span class="arithmatex">\(\lambda=r_0r_1\ldots r_n\in Q^*\)</span> 满足：</p>
 <ol>
 <li>
 <p><span class="arithmatex">\(r_0=q_0\)</span>；</p>
@@ -1535,7 +1559,10 @@
 </li>
 </ol>
 <p>非确定型有穷自动机 <span class="arithmatex">\(M\)</span> 的语言 <span class="arithmatex">\(L(M):=\{w\in\Sigma^*\mid M\text{ 接受 }w\}\)</span>. 非确定型有穷自动机 <span class="arithmatex">\(M\)</span> 识别语言 <span class="arithmatex">\(L\)</span> <span class="arithmatex">\(:\iff\)</span> <span class="arithmatex">\(L=L(M)\)</span>.</p>
-<p><strong>定义1.8（<span class="arithmatex">\(\varepsilon-\)</span>闭包）</strong> 给定非确定型有穷自动机 <span class="arithmatex">\(M=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span>，<span class="arithmatex">\(\varepsilon-\)</span>闭包 <span class="arithmatex">\(E:\wp(Q)\longrightarrow \wp(Q)\)</span> 递归定义如下：</p>
+</div>
+<div class="admonition definition" id="def-1-8">
+<p class="admonition-title">定义1.8（<span class="arithmatex">\(\varepsilon-\)</span>闭包）</p>
+<p>给定非确定型有穷自动机 <span class="arithmatex">\(M=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span>，<span class="arithmatex">\(\varepsilon-\)</span>闭包 <span class="arithmatex">\(E:\wp(Q)\longrightarrow \wp(Q)\)</span> 递归定义如下：</p>
 <ol>
 <li>
 <p><span class="arithmatex">\(E^0(R):=R\)</span>；</p>
@@ -1547,7 +1574,10 @@
 <p><span class="arithmatex">\(E(R):=\bigcup_{i\in\mathbb N}E^i(R)\)</span>.</p>
 </li>
 </ol>
-<p><strong>定义1.9（扩展转移函数）</strong>  给定NFA转移函数 <span class="arithmatex">\(\delta:Q\times\Sigma_\varepsilon\longrightarrow \wp(Q)\)</span>，扩展转移函数 <span class="arithmatex">\(\hat\delta:Q\times\Sigma^*\longrightarrow \wp(Q)\)</span> 递归定义如下：</p>
+</div>
+<div class="admonition definition" id="def-1-9">
+<p class="admonition-title">定义1.9（扩展转移函数）</p>
+<p>给定NFA转移函数 <span class="arithmatex">\(\delta:Q\times\Sigma_\varepsilon\longrightarrow \wp(Q)\)</span>，扩展转移函数 <span class="arithmatex">\(\hat\delta:Q\times\Sigma^*\longrightarrow \wp(Q)\)</span> 递归定义如下：</p>
 <ol>
 <li>
 <p><span class="arithmatex">\(\hat\delta(q,\varepsilon):=E(\{q\})\)</span>；</p>
@@ -1555,10 +1585,18 @@
 <li>
 <p><span class="arithmatex">\(\hat\delta(q,wa):=\bigcup_{r\in\hat\delta(q,w) }E(\delta(r,a))\)</span>，其中 <span class="arithmatex">\(w\in\Sigma^*\)</span>，<span class="arithmatex">\(a\in\Sigma\)</span>.</p>
 </li>
-<li>以下等式成立：<span class="arithmatex">\(L(M)=\{w\in\Sigma^*\mid\hat\delta(q_0,w)\cap F\not=\varnothing\}\)</span>.</li>
 </ol>
-<p><strong>定义1.10（自动机的等价）</strong> 任给自动机 <span class="arithmatex">\(M\)</span> 和 <span class="arithmatex">\(N\)</span>，自动机 <span class="arithmatex">\(M\)</span> 和 <span class="arithmatex">\(N\)</span> 等价 <span class="arithmatex">\(:\iff\)</span> <span class="arithmatex">\(L(M)=L(N)\)</span>.</p>
-<p><strong>定理1.11（NFA转为等价DFA）</strong> 任给非确定型有穷自动机 <span class="arithmatex">\(M=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span>，构造确定型有穷自动机 <span class="arithmatex">\(M'=\langle Q',\Sigma,\delta',q_0',F'\rangle\)</span> 其中：</p>
+<ul>
+<li>以下等式成立：<span class="arithmatex">\(L(M)=\{w\in\Sigma^*\mid\hat\delta(q_0,w)\cap F\not=\varnothing\}\)</span>.</li>
+</ul>
+</div>
+<div class="admonition definition" id="def-1-10">
+<p class="admonition-title">定义1.10（自动机的等价）</p>
+<p>任给自动机 <span class="arithmatex">\(M\)</span> 和 <span class="arithmatex">\(N\)</span>，自动机 <span class="arithmatex">\(M\)</span> 和 <span class="arithmatex">\(N\)</span> 等价 <span class="arithmatex">\(:\iff\)</span> <span class="arithmatex">\(L(M)=L(N)\)</span>.</p>
+</div>
+<div class="admonition theorem" id="thm-1-11">
+<p class="admonition-title">定理1.11（NFA转为等价DFA）</p>
+<p>任给非确定型有穷自动机 <span class="arithmatex">\(M=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span>，构造确定型有穷自动机 <span class="arithmatex">\(M'=\langle Q',\Sigma,\delta',q_0',F'\rangle\)</span> 其中：</p>
 <ul>
 <li>
 <p><span class="arithmatex">\(Q':=\wp(Q)\)</span>；</p>
@@ -1574,8 +1612,14 @@
 </li>
 </ul>
 <p>确定型有穷自动机 <span class="arithmatex">\(M'\)</span> 与非确定型有穷自动机 <span class="arithmatex">\(M\)</span> 等价。</p>
-<p><strong>推论1.12</strong> 语言 <span class="arithmatex">\(L\)</span> 是正则语言 <span class="arithmatex">\(:\iff\)</span> 存在非确定型有穷自动机 <span class="arithmatex">\(M\)</span> 使得 <span class="arithmatex">\(L=L(M)\)</span>.</p>
-<p><strong>定义1.13（正则运算）</strong> 对于字母表 <span class="arithmatex">\(\Sigma\)</span> 上的任意语言 <span class="arithmatex">\(L_1\)</span> 和 <span class="arithmatex">\(L_2\)</span>，以下三种运算称为正则运算：</p>
+</div>
+<div class="admonition theorem" id="cor-1-12">
+<p class="admonition-title">推论1.12</p>
+<p>语言 <span class="arithmatex">\(L\)</span> 是正则语言 <span class="arithmatex">\(:\iff\)</span> 存在非确定型有穷自动机 <span class="arithmatex">\(M\)</span> 使得 <span class="arithmatex">\(L=L(M)\)</span>.</p>
+</div>
+<div class="admonition definition" id="def-1-13">
+<p class="admonition-title">定义1.13（正则运算）</p>
+<p>对于字母表 <span class="arithmatex">\(\Sigma\)</span> 上的任意语言 <span class="arithmatex">\(L_1\)</span> 和 <span class="arithmatex">\(L_2\)</span>，以下三种运算称为正则运算：</p>
 <ol>
 <li>
 <p>并：<span class="arithmatex">\(L_1\cup L_2:=\{x\mid x\in L_1 \text{ 或者 }x\in L_2\}\)</span>.</p>
@@ -1586,10 +1630,18 @@
 <li>
 <p>Kleene 星：<span class="arithmatex">\(L_1^*:=\{x_1x_2\ldots x_n\mid n\in \mathbb{N} \text{ 并且对于任意 }i\in [n]，x_i\in L_1\}.\)</span></p>
 </li>
-<li><span class="arithmatex">\(\varnothing^*=\{\varepsilon\}\)</span>；<span class="arithmatex">\(L\cup \varnothing=L\)</span>；<span class="arithmatex">\(L\cdot\{\varepsilon\}=L\)</span></li>
 </ol>
-<p><strong>定理1.14（正则运算封闭性）</strong> 正则语言类在并运算、连接运算、Kleene 星运算下封闭，即对于正则语言  <span class="arithmatex">\(L_1\)</span> 和 <span class="arithmatex">\(L_2\)</span>，<span class="arithmatex">\(L_1\cup L_2\)</span> 、<span class="arithmatex">\(L_1\cdot L_2\)</span> 和 <span class="arithmatex">\(L_1^*\)</span> 也是正则语言。</p>
-<p><strong>证明（并运算对正则语言封闭）</strong> 不妨设非确定型有穷自动机 <span class="arithmatex">\(N_1=\langle Q_1,\Sigma,\delta_1,q_1,F_1\rangle\)</span> 满足 <span class="arithmatex">\(L_1=L(N_1)\)</span>，设非确定型有穷自动机 <span class="arithmatex">\(N_2=\langle Q_2,\Sigma,\delta_2,q_2,F_2\rangle\)</span> 满足 <span class="arithmatex">\(L_2=L(N_2)\)</span>，构造非确定型有穷自动机 <span class="arithmatex">\(N=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> ，其中：</p>
+<ul>
+<li><span class="arithmatex">\(\varnothing^*=\{\varepsilon\}\)</span>；<span class="arithmatex">\(L\cup \varnothing=L\)</span>；<span class="arithmatex">\(L\cdot\{\varepsilon\}=L\)</span></li>
+</ul>
+</div>
+<div class="admonition theorem" id="thm-1-14">
+<p class="admonition-title">定理1.14（正则运算封闭性）</p>
+<p>正则语言类在并运算、连接运算、Kleene 星运算下封闭，即对于正则语言  <span class="arithmatex">\(L_1\)</span> 和 <span class="arithmatex">\(L_2\)</span>，<span class="arithmatex">\(L_1\cup L_2\)</span> 、<span class="arithmatex">\(L_1\cdot L_2\)</span> 和 <span class="arithmatex">\(L_1^*\)</span> 也是正则语言。</p>
+</div>
+<details class="proof">
+<summary>证明（并运算对正则语言封闭）</summary>
+<p>不妨设非确定型有穷自动机 <span class="arithmatex">\(N_1=\langle Q_1,\Sigma,\delta_1,q_1,F_1\rangle\)</span> 满足 <span class="arithmatex">\(L_1=L(N_1)\)</span>，设非确定型有穷自动机 <span class="arithmatex">\(N_2=\langle Q_2,\Sigma,\delta_2,q_2,F_2\rangle\)</span> 满足 <span class="arithmatex">\(L_2=L(N_2)\)</span>，构造非确定型有穷自动机 <span class="arithmatex">\(N=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> ，其中：</p>
 <ul>
 <li>
 <p><span class="arithmatex">\(Q:=\{q_0\}\cup Q_1\cup Q_2\)</span>；</p>
@@ -1602,7 +1654,10 @@
 </li>
 </ul>
 <p>易得 <span class="arithmatex">\(L(N)=L_1\cup L_2\)</span>。</p>
-<p><strong>证明（连接运算对正则语言封闭）</strong> 不妨设非确定型有穷自动机 <span class="arithmatex">\(N_1=\langle Q_1,\Sigma,\delta_1,q_1,F_1\rangle\)</span> 满足 <span class="arithmatex">\(L_1=L(N_1)\)</span>，设非确定型有穷自动机 <span class="arithmatex">\(N_2=\langle Q_2,\Sigma,\delta_2,q_2,F_2\rangle\)</span> 满足 <span class="arithmatex">\(L_2=L(N_2)\)</span>，构造非确定型有穷自动机 <span class="arithmatex">\(N=\langle Q,\Sigma,\delta,q_1,F_2\rangle\)</span> ，其中：</p>
+</details>
+<details class="proof">
+<summary>证明（连接运算对正则语言封闭）</summary>
+<p>不妨设非确定型有穷自动机 <span class="arithmatex">\(N_1=\langle Q_1,\Sigma,\delta_1,q_1,F_1\rangle\)</span> 满足 <span class="arithmatex">\(L_1=L(N_1)\)</span>，设非确定型有穷自动机 <span class="arithmatex">\(N_2=\langle Q_2,\Sigma,\delta_2,q_2,F_2\rangle\)</span> 满足 <span class="arithmatex">\(L_2=L(N_2)\)</span>，构造非确定型有穷自动机 <span class="arithmatex">\(N=\langle Q,\Sigma,\delta,q_1,F_2\rangle\)</span> ，其中：</p>
 <ul>
 <li>
 <p><span class="arithmatex">\(Q:= Q_1\cup Q_2\)</span>；</p>
@@ -1612,7 +1667,10 @@
 </li>
 </ul>
 <p>易得 <span class="arithmatex">\(L(N)=L_1\cdot L_2\)</span>。</p>
-<p><strong>证明（Kleene 星运算对正则语言封闭）</strong> 不妨设非确定型有穷自动机 <span class="arithmatex">\(N_1=\langle Q_1,\Sigma,\delta_1,q_1,F_1\rangle\)</span> 满足 <span class="arithmatex">\(L_1=L(N_1)\)</span>。构造非确定型有穷自动机 <span class="arithmatex">\(N=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> ，其中：</p>
+</details>
+<details class="proof">
+<summary>证明（Kleene 星运算对正则语言封闭）</summary>
+<p>不妨设非确定型有穷自动机 <span class="arithmatex">\(N_1=\langle Q_1,\Sigma,\delta_1,q_1,F_1\rangle\)</span> 满足 <span class="arithmatex">\(L_1=L(N_1)\)</span>。构造非确定型有穷自动机 <span class="arithmatex">\(N=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> ，其中：</p>
 <ul>
 <li>
 <p><span class="arithmatex">\(Q:=\{q_0\}\cup Q_1\)</span>；</p>
@@ -1625,13 +1683,19 @@
 </li>
 </ul>
 <p>易得 <span class="arithmatex">\(L(N)=L_1^*\)</span>。</p>
+</details>
 <h3 id="_6">正则表达式<a class="headerlink" href="#_6" title="Permanent link">⚓︎</a></h3>
-<p><strong>定义1.15（正则表达式）</strong> 给定字母表 <span class="arithmatex">\(\Sigma\)</span>，全体正则表达式集 <span class="arithmatex">\(\mathcal{R}(\Sigma)\)</span> 中的正则表达式 <span class="arithmatex">\(R\)</span> 由以下巴科斯-诺尔范式生成：</p>
+<div class="admonition definition" id="def-1-15">
+<p class="admonition-title">定义1.15（正则表达式）</p>
+<p>给定字母表 <span class="arithmatex">\(\Sigma\)</span>，全体正则表达式集 <span class="arithmatex">\(\mathcal{R}(\Sigma)\)</span> 中的正则表达式 <span class="arithmatex">\(R\)</span> 由以下巴科斯-诺尔范式生成：</p>
 <div class="arithmatex">\[
 \mathcal{R}(\Sigma)\ni R ::= a\mid \varepsilon\mid\varnothing\mid(R_1\cup R_2)\mid(R_1\cdot R_2)\mid R^*
 \]</div>
 <p>其中 <span class="arithmatex">\(a\)</span> 遍取字母表 <span class="arithmatex">\(\Sigma\)</span> 中元素。<span class="arithmatex">\(\cdot\)</span> 通常省略。括号省略优先级为 <span class="arithmatex">\({}^*\)</span>，<span class="arithmatex">\(\cdot\)</span> ，<span class="arithmatex">\(\cup\)</span> 。<span class="arithmatex">\(\cup\)</span> 和 <span class="arithmatex">\(\cdot\)</span> 满足结合律，连续可省略括号。记 <span class="arithmatex">\(R^+:=RR^*\)</span>. </p>
-<p><strong>定义1.16（正则表达式描述语言）</strong> 正则表达式 <span class="arithmatex">\(R\)</span> 描述的语言 <span class="arithmatex">\(L(R)\)</span> 递归定义如下：</p>
+</div>
+<div class="admonition definition" id="def-1-16">
+<p class="admonition-title">定义1.16（正则表达式描述语言）</p>
+<p>正则表达式 <span class="arithmatex">\(R\)</span> 描述的语言 <span class="arithmatex">\(L(R)\)</span> 递归定义如下：</p>
 <ol>
 <li>
 <p><span class="arithmatex">\(L(a):=\{a\}\)</span>；</p>
@@ -1652,11 +1716,14 @@
 <p><span class="arithmatex">\(L(R^*):=L(R)^*\)</span>.</p>
 </li>
 </ol>
-<p><strong>定义1.17（Thompson 构造）</strong> 给定字母表 <span class="arithmatex">\(\Sigma\)</span> ，递归定义由正则表达式 <span class="arithmatex">\(R\in\mathcal{R}(\Sigma)\)</span> 构造的非确定型有穷自动机 <span class="arithmatex">\(N_R=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> 如下：</p>
+</div>
+<div class="admonition definition" id="def-1-17">
+<p class="admonition-title">定义1.17（Thompson 构造）</p>
+<p>给定字母表 <span class="arithmatex">\(\Sigma\)</span> ，递归定义由正则表达式 <span class="arithmatex">\(R\in\mathcal{R}(\Sigma)\)</span> 构造的非确定型有穷自动机 <span class="arithmatex">\(N_R=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> 如下：</p>
 <ol>
 <li>
 <p>若 <span class="arithmatex">\(R=b\)</span>，其中 <span class="arithmatex">\(b\in\Sigma\)</span>，<span class="arithmatex">\(N_R=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> 满足：</p>
-</li>
+<ul>
 <li>
 <p><span class="arithmatex">\(Q:=\{q_0,q_e\}\)</span>；</p>
 </li>
@@ -1666,9 +1733,11 @@
 <li>
 <p><span class="arithmatex">\(F:=\{q_e\}\)</span>.</p>
 </li>
+</ul>
+</li>
 <li>
 <p>若 <span class="arithmatex">\(R=\varepsilon\)</span>，<span class="arithmatex">\(N_R=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> 满足：</p>
-</li>
+<ul>
 <li>
 <p><span class="arithmatex">\(Q:=\{q_0\}\)</span>；</p>
 </li>
@@ -1678,9 +1747,11 @@
 <li>
 <p><span class="arithmatex">\(F:=\{q_0\}\)</span>.</p>
 </li>
+</ul>
+</li>
 <li>
 <p>若 <span class="arithmatex">\(R=\varnothing\)</span>，<span class="arithmatex">\(N_R=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> 满足：</p>
-</li>
+<ul>
 <li>
 <p><span class="arithmatex">\(Q:=\{q_0\}\)</span>；</p>
 </li>
@@ -1690,9 +1761,11 @@
 <li>
 <p><span class="arithmatex">\(F:=\varnothing\)</span>.</p>
 </li>
+</ul>
+</li>
 <li>
 <p>若 <span class="arithmatex">\(R=R_1\cup R_2\)</span>，其中由 <span class="arithmatex">\(R_1\)</span> 构造的非确定型有穷自动机 <span class="arithmatex">\(N_{R_1}=\langle Q_1,\Sigma,\delta_1,q_1,F_1\rangle\)</span>，由 <span class="arithmatex">\(R_2\)</span> 构造的非确定型有穷自动机 <span class="arithmatex">\(N_{R_2}=\langle Q_2,\Sigma,\delta_2,q_2,F_2\rangle\)</span>.<span class="arithmatex">\(N_R=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> 满足：</p>
-</li>
+<ul>
 <li>
 <p><span class="arithmatex">\(Q:=\{q_0\}\cup Q_1\cup Q_2\)</span>；</p>
 </li>
@@ -1702,9 +1775,11 @@
 <li>
 <p><span class="arithmatex">\(F:=F_1\cup F_2\)</span>.</p>
 </li>
+</ul>
+</li>
 <li>
 <p>若 <span class="arithmatex">\(R=R_1\cdot R_2\)</span>，其中由 <span class="arithmatex">\(R_1\)</span> 构造的非确定型有穷自动机 <span class="arithmatex">\(N_{R_1}=\langle Q_1,\Sigma,\delta_1,q_1,F_1\rangle\)</span>，由 <span class="arithmatex">\(R_2\)</span> 构造的非确定型有穷自动机 <span class="arithmatex">\(N_{R_2}=\langle Q_2,\Sigma,\delta_2,q_2,F_2\rangle\)</span>.<span class="arithmatex">\(N_R=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> 满足：</p>
-</li>
+<ul>
 <li>
 <p><span class="arithmatex">\(Q:= Q_1\cup Q_2\)</span>；</p>
 </li>
@@ -1717,9 +1792,11 @@
 <li>
 <p><span class="arithmatex">\(F:=F_2\)</span>.</p>
 </li>
+</ul>
+</li>
 <li>
 <p>若 <span class="arithmatex">\(R=R_1^*\)</span>，其中由 <span class="arithmatex">\(R_1\)</span> 构造的非确定型有穷自动机 <span class="arithmatex">\(N_{R_1}=\langle Q_1,\Sigma,\delta_1,q_1,F_1\rangle\)</span>. <span class="arithmatex">\(N_R=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span> 满足：</p>
-</li>
+<ul>
 <li>
 <p><span class="arithmatex">\(Q:=\{q_0\}\cup Q_1\)</span>；</p>
 </li>
@@ -1729,9 +1806,17 @@
 <li>
 <p><span class="arithmatex">\(F:=\{q_0\}\cup F_1\)</span>.</p>
 </li>
+</ul>
+</li>
 </ol>
-<p><strong>引理1.18</strong> <span class="arithmatex">\(L(R)=L(N_R)\)</span>.</p>
-<p><strong>定义1.19（广义非确定型有穷自动机，GNFA）</strong> 广义非确定型有穷自动机是一个五元组 <span class="arithmatex">\(G=\langle Q,\Sigma,\delta,q_{start},q_{end}\rangle\)</span>，其中：</p>
+</div>
+<div class="admonition theorem" id="lem-1-18">
+<p class="admonition-title">引理1.18</p>
+<p><span class="arithmatex">\(L(R)=L(N_R)\)</span>.</p>
+</div>
+<div class="admonition definition" id="def-1-19">
+<p class="admonition-title">定义1.19（广义非确定型有穷自动机，GNFA）</p>
+<p>广义非确定型有穷自动机是一个五元组 <span class="arithmatex">\(G=\langle Q,\Sigma,\delta,q_{start},q_{end}\rangle\)</span>，其中：</p>
 <ul>
 <li>
 <p><span class="arithmatex">\(Q\)</span> 是有穷的状态集；</p>
@@ -1749,7 +1834,10 @@
 <p><span class="arithmatex">\(q_{end}\)</span> 是结束状态，满足 <span class="arithmatex">\(q_{start}\not=q_{end}\)</span>。</p>
 </li>
 </ul>
-<p><strong>定义1.20（GNFA计算）</strong> 给定广义非确定型有穷自动机 <span class="arithmatex">\(G=\langle Q,\Sigma,\delta,q_{start},q_{end}\rangle\)</span> ，对于任意的有穷字符串 <span class="arithmatex">\(w=w_1w_2\ldots w_m\in\Sigma^*\)</span>（其中对于任意<span class="arithmatex">\(i\in[m]\)</span>，<span class="arithmatex">\(w_i\in\Sigma\)</span>），称<strong>广义非确定型有穷自动机 <span class="arithmatex">\(G\)</span> 接受 <span class="arithmatex">\(w\)</span></strong>  <span class="arithmatex">\(:\iff\)</span> 存在状态转移序列 <span class="arithmatex">\(\lambda=r_0r_1\ldots r_n\in Q^*\)</span> 满足：</p>
+</div>
+<div class="admonition definition" id="def-1-20">
+<p class="admonition-title">定义1.20（GNFA计算）</p>
+<p>给定广义非确定型有穷自动机 <span class="arithmatex">\(G=\langle Q,\Sigma,\delta,q_{start},q_{end}\rangle\)</span> ，对于任意的有穷字符串 <span class="arithmatex">\(w=w_1w_2\ldots w_m\in\Sigma^*\)</span>（其中对于任意<span class="arithmatex">\(i\in[m]\)</span>，<span class="arithmatex">\(w_i\in\Sigma\)</span>），称<strong>广义非确定型有穷自动机 <span class="arithmatex">\(G\)</span> 接受 <span class="arithmatex">\(w\)</span></strong>  <span class="arithmatex">\(:\iff\)</span> 存在状态转移序列 <span class="arithmatex">\(\lambda=r_0r_1\ldots r_n\in Q^*\)</span> 满足：</p>
 <ol>
 <li>
 <p><span class="arithmatex">\(r_0=q_{start}\)</span>；</p>
@@ -1762,17 +1850,23 @@
 </li>
 </ol>
 <p>广义非确定型有穷自动机 <span class="arithmatex">\(G\)</span> 的语言 <span class="arithmatex">\(L(G):=\{w\in\Sigma^*\mid G\text{ 接受 }w\}\)</span>. 广义非确定型有穷自动机 <span class="arithmatex">\(G\)</span> 识别语言 <span class="arithmatex">\(L\)</span> <span class="arithmatex">\(:\iff\)</span> <span class="arithmatex">\(L=L(G)\)</span>.</p>
-<p><strong>定理1.21（DFA转为等价GNFA）</strong> 给定确定型有穷自动机 <span class="arithmatex">\(M=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span>，对于任意 <span class="arithmatex">\(q_1,q_2\in Q\)</span> 定义 <span class="arithmatex">\(\Delta(q_1,q_2):=\{a\mid\delta(q_1,a)=q_2\}\)</span>，记 <span class="arithmatex">\(\Delta'(q_1,q_2):=\begin{cases}a_1\cup a_2\cup \ldots\cup a_{|\Delta(q_1,q_2)|}&amp;\Delta(q_1,q_2)\not=\varnothing;\\\varnothing&amp;\Delta(q_1,q_2)=\varnothing.\end{cases}\)</span>，其中对于任意 <span class="arithmatex">\(i\in[|\Delta(q_1,q_2)|],a_i\in\Delta(q_1,q_2)\)</span> 。构造广义非确定型有穷自动机 <span class="arithmatex">\(G=\langle Q',\Sigma,\delta',q_{start},q_{end}\rangle\)</span> ，其中：</p>
+</div>
+<div class="admonition theorem" id="thm-1-21">
+<p class="admonition-title">定理1.21（DFA转为等价GNFA）</p>
+<p>给定确定型有穷自动机 <span class="arithmatex">\(M=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span>，对于任意 <span class="arithmatex">\(q_1,q_2\in Q\)</span> 定义 <span class="arithmatex">\(\Delta(q_1,q_2):=\{a\mid\delta(q_1,a)=q_2\}\)</span>，记 <span class="arithmatex">\(\Delta'(q_1,q_2):=\begin{cases}a_1\cup a_2\cup \ldots\cup a_{|\Delta(q_1,q_2)|}&amp;\Delta(q_1,q_2)\not=\varnothing;\\\varnothing&amp;\Delta(q_1,q_2)=\varnothing.\end{cases}\)</span>，其中对于任意 <span class="arithmatex">\(i\in[|\Delta(q_1,q_2)|],a_i\in\Delta(q_1,q_2)\)</span> 。构造广义非确定型有穷自动机 <span class="arithmatex">\(G=\langle Q',\Sigma,\delta',q_{start},q_{end}\rangle\)</span> ，其中：</p>
 <ul>
 <li>
 <p><span class="arithmatex">\(Q':=Q\cup\{q_{start},q_{end}\}\)</span>；</p>
 </li>
 <li>
-<p><span class="arithmatex">\(\delta'(q_i,q_j)=\begin{cases}\varepsilon &amp;q_i=q_{start}\text{ 并且 }q_j=q_0;\\\varepsilon &amp;q_i\in F\text{ 并且 }q_j=q_{end};\\\Delta'(q_i,q_j)&amp;q_i,q_j\in Q;\\\varnothing&amp;\text{否则}.\end{cases}\)</span> </p>
+<p><span class="arithmatex">\(\delta'(q_i,q_j)=\begin{cases}\varepsilon &amp;q_i=q_{start}\text{ 并且 }q_j=q_0;\\\varepsilon &amp;q_i\in F\text{ 并且 }q_j=q_{end};\\\Delta'(q_i,q_j)&amp;q_i,q_j\in Q;\\\varnothing&amp;\text{否则}.\end{cases}\)</span></p>
 </li>
 </ul>
 <p><span class="arithmatex">\(L(M)=L(G)\)</span></p>
-<p><strong>定义1.22（GNFA 状态消去）</strong> 任给GNFA <span class="arithmatex">\(G=\langle Q,\Sigma,\delta,q_{start},q_{end}\rangle\)</span>，任取 <span class="arithmatex">\(q_{rip}\in Q\setminus\{q_{start},q_{end}\}\)</span>，构造 <span class="arithmatex">\(G'=\langle Q',\Sigma,\delta',q_{start},q_{end}\rangle\)</span> ，其中：</p>
+</div>
+<div class="admonition definition" id="def-1-22">
+<p class="admonition-title">定义1.22（GNFA 状态消去）</p>
+<p>任给GNFA <span class="arithmatex">\(G=\langle Q,\Sigma,\delta,q_{start},q_{end}\rangle\)</span>，任取 <span class="arithmatex">\(q_{rip}\in Q\setminus\{q_{start},q_{end}\}\)</span>，构造 <span class="arithmatex">\(G'=\langle Q',\Sigma,\delta',q_{start},q_{end}\rangle\)</span> ，其中：</p>
 <ul>
 <li>
 <p><span class="arithmatex">\(Q'=Q\setminus\{q_{rip}\}\)</span>；</p>
@@ -1783,10 +1877,22 @@
 </ul>
 <p>易知 <span class="arithmatex">\(|Q|=|Q'|+1\)</span>。</p>
 <p>定义 <span class="arithmatex">\(\mathrm{Conv}(G):=\begin{cases}\delta(q_{start},q_{end})&amp;|Q|=2;\\\mathrm{Conv}(G')&amp;|Q|&gt;2.\end{cases}\)</span> </p>
-<p><strong>引理1.23</strong> (1) <span class="arithmatex">\(L(G)=L(G')\)</span>；(2) <span class="arithmatex">\(L(G)=L(\mathrm{Conv}(G))\)</span>.</p>
-<p><strong>定理1.24（Kleene 定理）</strong> 给定字母表 <span class="arithmatex">\(\Sigma\)</span> 和语言 <span class="arithmatex">\(L\subseteq \Sigma^*\)</span>。<span class="arithmatex">\(L\)</span> 是正则语言 <span class="arithmatex">\(\iff\)</span> 存在正则表达式 <span class="arithmatex">\(R\)</span> 使得 <span class="arithmatex">\(L=L(R)\)</span>.</p>
-<p><strong>证明</strong> 由<u>定理1.11</u>、<u>引理1.18</u>、<u>定理1.21</u>、<u>引理1.23</u> 证明。</p>
-<p><strong>引理1.25（正则语言泵引理）</strong> 若 <span class="arithmatex">\(L\)</span> 是正则语言，则存在<strong>泵长度</strong> <span class="arithmatex">\(p\in\mathbb{N}_+\)</span> 使得，对于任意 <span class="arithmatex">\(s\in L\)</span> ，若 <span class="arithmatex">\(|s|\geq p\)</span> 则存在分解 <span class="arithmatex">\(s=xyz\)</span> 满足：</p>
+</div>
+<div class="admonition theorem" id="lem-1-23">
+<p class="admonition-title">引理1.23</p>
+<p>(1) <span class="arithmatex">\(L(G)=L(G')\)</span>；(2) <span class="arithmatex">\(L(G)=L(\mathrm{Conv}(G))\)</span>.</p>
+</div>
+<div class="admonition theorem" id="thm-1-24">
+<p class="admonition-title">定理1.24（Kleene 定理）</p>
+<p>给定字母表 <span class="arithmatex">\(\Sigma\)</span> 和语言 <span class="arithmatex">\(L\subseteq \Sigma^*\)</span>。<span class="arithmatex">\(L\)</span> 是正则语言 <span class="arithmatex">\(\iff\)</span> 存在正则表达式 <span class="arithmatex">\(R\)</span> 使得 <span class="arithmatex">\(L=L(R)\)</span>.</p>
+</div>
+<details class="proof">
+<summary>证明</summary>
+<p>由<u>定理1.11</u>、<u>引理1.18</u>、<u>定理1.21</u>、<u>引理1.23</u> 证明。</p>
+</details>
+<div class="admonition theorem" id="lem-1-25">
+<p class="admonition-title">引理1.25（正则语言泵引理）</p>
+<p>若 <span class="arithmatex">\(L\)</span> 是正则语言，则存在<strong>泵长度</strong> <span class="arithmatex">\(p\in\mathbb{N}_+\)</span> 使得，对于任意 <span class="arithmatex">\(s\in L\)</span> ，若 <span class="arithmatex">\(|s|\geq p\)</span> 则存在分解 <span class="arithmatex">\(s=xyz\)</span> 满足：</p>
 <ol>
 <li>
 <p>对任意 <span class="arithmatex">\(i\in\mathbb{N}\)</span>，<span class="arithmatex">\(xy^iz\in L\)</span>；</p>
@@ -1797,8 +1903,11 @@
 <li>
 <p><span class="arithmatex">\(|xy|\leq p\)</span>.</p>
 </li>
-<li>若描述语言 <span class="arithmatex">\(L\)</span> 的确定型有穷自动机 <span class="arithmatex">\(M=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span>，则取 <span class="arithmatex">\(p=|Q|\)</span>.</li>
 </ol>
+<ul>
+<li>若描述语言 <span class="arithmatex">\(L\)</span> 的确定型有穷自动机 <span class="arithmatex">\(M=\langle Q,\Sigma,\delta,q_0,F\rangle\)</span>，则取 <span class="arithmatex">\(p=|Q|\)</span>.</li>
+</ul>
+</div>
 <h2 id="_7">上下文无关文法<a class="headerlink" href="#_7" title="Permanent link">⚓︎</a></h2>
 <h3 id="_8">上下文无关文法<a class="headerlink" href="#_8" title="Permanent link">⚓︎</a></h3>
 <h3 id="_9">下推自动机<a class="headerlink" href="#_9" title="Permanent link">⚓︎</a></h3>
@@ -1810,6 +1919,27 @@
 
 
 
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="最后更新">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月23日 07:38:53 CST">2026年12月23日</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
 
 
 

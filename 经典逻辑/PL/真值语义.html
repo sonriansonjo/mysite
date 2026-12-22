@@ -51,6 +51,8 @@
     
       <link rel="stylesheet" href="https://tikzjax.com/v1/fonts.css">
     
+      <link rel="stylesheet" href="../../stylesheets/admonitions.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1126,7 +1128,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#truth-functions" class="md-nav__link">
     <span class="md-ellipsis">
       
         真值函数与语义后承
@@ -1154,13 +1156,21 @@
 
 
 <h1 id="_1">真值语义<a class="headerlink" href="#_1" title="Permanent link">⚓︎</a></h1>
-<h2 id="_2">真值函数与语义后承<a class="headerlink" href="#_2" title="Permanent link">⚓︎</a></h2>
-<p><strong>定义2.1.1（真值集）</strong> 真值集<span class="arithmatex">\(\mathbb{B}=\{0,1\}\)</span>，称 <span class="arithmatex">\(0\)</span> 为假值，<span class="arithmatex">\(1\)</span> 为真值。</p>
-<p><strong>定义2.1.2（赋值）</strong> <span class="arithmatex">\(v:\Phi\to\mathbb{B}\)</span> 是一个赋值，它为每个原子命题指派了一个真假值。</p>
+<h2 id="truth-functions">真值函数与语义后承<a class="headerlink" href="#truth-functions" title="Permanent link">⚓︎</a></h2>
+<div class="admonition definition" id="def-2-1-1">
+<p class="admonition-title">定义2.1.1（真值集）</p>
+<p>真值集<span class="arithmatex">\(\mathbb{B}=\{0,1\}\)</span>，称 <span class="arithmatex">\(0\)</span> 为假值，<span class="arithmatex">\(1\)</span> 为真值。</p>
+</div>
+<div class="admonition definition" id="def-2-1-2">
+<p class="admonition-title">定义2.1.2（赋值）</p>
+<p><span class="arithmatex">\(v:\Phi\to\mathbb{B}\)</span> 是一个赋值，它为每个原子命题指派了一个真假值。</p>
 <ul>
 <li>对于 <span class="arithmatex">\(n\)</span> 个命题变元，共有 <span class="arithmatex">\(2^n\)</span> 种赋值。</li>
 </ul>
-<p><strong>定义2.1.3（真值函数）</strong> 函数 <span class="arithmatex">\(f:\mathbb{B}^n\longrightarrow\mathbb{B}\)</span> 称为n元真值函数。以下是常见真值函数：</p>
+</div>
+<div class="admonition definition" id="def-2-1-3">
+<p class="admonition-title">定义2.1.3（真值函数）</p>
+<p>函数 <span class="arithmatex">\(f:\mathbb{B}^n\longrightarrow\mathbb{B}\)</span> 称为n元真值函数。以下是常见真值函数：</p>
 <ul>
 <li><span class="arithmatex">\(f_{\neg}(x)=\begin{cases}1,\quad x=0\\0,\quad{\rm 否则}\end{cases}\)</span></li>
 <li><span class="arithmatex">\(f_{\land}(x,y)=\begin{cases}1,\quad x=y=1\\0,\quad{\rm 否则}\end{cases}\)</span></li>
@@ -1235,7 +1245,10 @@
 <ul>
 <li><span class="arithmatex">\(n\)</span> 元真值函数有 <span class="arithmatex">\(2^{2^n}\)</span> 个。</li>
 </ul>
-<p><strong>定义2.1.4（赋值函数）</strong> 给定赋值 <span class="arithmatex">\(v:\Phi\longrightarrow\mathbb{B}\)</span>，赋值函数 <span class="arithmatex">\(\hat{v}:\mathcal{L}_0\longrightarrow\mathbb{B}\)</span> 递归定义如下：</p>
+</div>
+<div class="admonition definition" id="def-2-1-4">
+<p class="admonition-title">定义2.1.4（赋值函数）</p>
+<p>给定赋值 <span class="arithmatex">\(v:\Phi\longrightarrow\mathbb{B}\)</span>，赋值函数 <span class="arithmatex">\(\hat{v}:\mathcal{L}_0\longrightarrow\mathbb{B}\)</span> 递归定义如下：</p>
 <ul>
 <li><span class="arithmatex">\(\hat{v}(p):=v(p)\)</span>，其中<span class="arithmatex">\(p\in\Phi\)</span>；</li>
 <li><span class="arithmatex">\(\hat{v}(\neg \varphi):=f_{\neg}[\hat{v}(\varphi)]\)</span>；</li>
@@ -1250,7 +1263,10 @@
 <li><span class="arithmatex">\(\hat{v}(\bot):=0\)</span>.</li>
 </ul>
 <p>由结构归纳法和唯一可读性，$<span class="arithmatex">\(\hat{v}:\mathcal{L}_0​\longrightarrow\mathbb{B}\)</span> 是良定义且唯一的。</p>
-<p><strong>定义2.1.5（满足关系）</strong> 任给赋值 <span class="arithmatex">\(v\)</span> 和公式 <span class="arithmatex">\(\varphi,\psi\in\mathcal{L}_0\)</span>，满足关系 <span class="arithmatex">\(\models\)</span> 定义如下：</p>
+</div>
+<div class="admonition definition" id="def-2-1-5">
+<p class="admonition-title">定义2.1.5（满足关系）</p>
+<p>任给赋值 <span class="arithmatex">\(v\)</span> 和公式 <span class="arithmatex">\(\varphi,\psi\in\mathcal{L}_0\)</span>，满足关系 <span class="arithmatex">\(\models\)</span> 定义如下：</p>
 <ul>
 <li><span class="arithmatex">\(v\models p :\iff v(p)=1\text{，其中}p\in\Phi\)</span>；</li>
 <li><span class="arithmatex">\(v\models \neg\varphi :\iff v\not\models\varphi\)</span>；</li>
@@ -1265,7 +1281,9 @@
 <li><span class="arithmatex">\(v\not\models\bot\)</span>.</li>
 </ul>
 <p>对于公式集 <span class="arithmatex">\(\Gamma\subseteq\mathcal{L}_0\)</span>，<span class="arithmatex">\(v\models\Gamma:\iff \text{对于任意 }\varphi\in\Gamma\text{，}v\models\varphi\)</span>.</p>
-<p><strong>定理2.1.6（赋值函数与满足关系）</strong> </p>
+</div>
+<div class="admonition theorem" id="thm-2-1-6">
+<p class="admonition-title">定理2.1.6（赋值函数与满足关系）</p>
 <ul>
 <li>
 <p>给定公式 <span class="arithmatex">\(\varphi\in\mathcal{L}_0\)</span> 和赋值 <span class="arithmatex">\(v\)</span>， <span class="arithmatex">\(v\models\varphi\iff \hat{v}(\varphi)=1\)</span>. </p>
@@ -1275,7 +1293,9 @@
 </li>
 </ul>
 <p>这意味着除了<em>定义2.5</em>，我们还可以选择使用赋值函数定义赋值 <span class="arithmatex">\(v\)</span> 的满足关系。</p>
-<p><strong>定义2.1.7（重言式、可满足式、矛盾式）</strong> </p>
+</div>
+<div class="admonition definition" id="def-2-1-7">
+<p class="admonition-title">定义2.1.7（重言式、可满足式、矛盾式）</p>
 <ol>
 <li>对于任意 <span class="arithmatex">\(\varphi\in\mathcal{L}_0\)</span>，<span class="arithmatex">\(\varphi\)</span> 是重言式 <span class="arithmatex">\(:\iff\)</span> 对于任意赋值 <span class="arithmatex">\(v\)</span>，<span class="arithmatex">\(v\models\varphi\)</span> .</li>
 <li>对于任意 <span class="arithmatex">\(\varphi\in\mathcal{L}_0\)</span>，<span class="arithmatex">\(\varphi\)</span> 是矛盾式 <span class="arithmatex">\(:\iff\)</span> 对于任意赋值 <span class="arithmatex">\(v\)</span>，<span class="arithmatex">\(v\not\models\varphi\)</span> .</li>
@@ -1288,26 +1308,44 @@
 <ul>
 <li><span class="arithmatex">\(\varphi\)</span> 是重言式 <span class="arithmatex">\(\iff\)</span> <span class="arithmatex">\(\neg\varphi\)</span> 不可满足 <span class="arithmatex">\(\iff\)</span> <span class="arithmatex">\(\neg\varphi\)</span> 是矛盾式</li>
 </ul>
-<p><strong>命题2.1.8（常见重言式）</strong> </p>
-<p><strong>定理2.1.9（局部确定性）</strong> 任给赋值 <span class="arithmatex">\(v_1\)</span> 和 <span class="arithmatex">\(v_2\)</span>，对于任意 <span class="arithmatex">\(p\in\mathrm{Var}(\varphi)\)</span>，若<span class="arithmatex">\(v_1(p)=v_2(p)\)</span>，则 <span class="arithmatex">\(v_1 \models \varphi \iff v_2 \models\varphi\)</span>. 也就是说，公式的真值只依赖于其中出现的原子命题。</p>
-<p><strong>定义2.1.10（语义后承）</strong> 对于<span class="arithmatex">\(\Gamma\subseteq\mathcal{L}_0,\varphi\in\mathcal{L}_0\)</span>，<span class="arithmatex">\(\varphi\)</span> 是 <span class="arithmatex">\(\Gamma\)</span> 的语义后承，即<span class="arithmatex">\(\Gamma\models\varphi:\iff {\rm 对所有的赋值}v {，若} v\models\Gamma {，则}v\models\varphi\)</span>.</p>
+</div>
+<div class="admonition theorem" id="prop-2-1-8">
+<p class="admonition-title">命题2.1.8（常见重言式）</p>
+</div>
+<div class="admonition theorem" id="thm-2-1-9">
+<p class="admonition-title">定理2.1.9（局部确定性）</p>
+<p>任给赋值 <span class="arithmatex">\(v_1\)</span> 和 <span class="arithmatex">\(v_2\)</span>，对于任意 <span class="arithmatex">\(p\in\mathrm{Var}(\varphi)\)</span>，若<span class="arithmatex">\(v_1(p)=v_2(p)\)</span>，则 <span class="arithmatex">\(v_1 \models \varphi \iff v_2 \models\varphi\)</span>. 也就是说，公式的真值只依赖于其中出现的原子命题。</p>
+</div>
+<div class="admonition definition" id="def-2-1-10">
+<p class="admonition-title">定义2.1.10（语义后承）</p>
+<p>对于<span class="arithmatex">\(\Gamma\subseteq\mathcal{L}_0,\varphi\in\mathcal{L}_0\)</span>，<span class="arithmatex">\(\varphi\)</span> 是 <span class="arithmatex">\(\Gamma\)</span> 的语义后承，即<span class="arithmatex">\(\Gamma\models\varphi:\iff {\rm 对所有的赋值}v {，若} v\models\Gamma {，则}v\models\varphi\)</span>.</p>
 <ul>
 <li><span class="arithmatex">\(\varphi\)</span> 是重言式<span class="arithmatex">\(\iff \emptyset\models\varphi\)</span>.  通常将 <span class="arithmatex">\(\emptyset\models\varphi\)</span> 简记为<span class="arithmatex">\(\models\varphi\)</span>.</li>
 </ul>
-<p><strong>命题 2.1.11（语义后承的基本性质）</strong>
-设 <span class="arithmatex">\(\Gamma,\Delta\subseteq\mathcal{L}_0\)</span>，<span class="arithmatex">\(\varphi,\psi\in\mathcal{L}_0\)</span>。则有：</p>
+</div>
+<div class="admonition theorem" id="prop-2-1-11">
+<p class="admonition-title">命题 2.1.11（语义后承的基本性质）</p>
+<p>设 <span class="arithmatex">\(\Gamma,\Delta\subseteq\mathcal{L}_0\)</span>，<span class="arithmatex">\(\varphi,\psi\in\mathcal{L}_0\)</span>。则有：</p>
 <ol>
 <li>自反性：<span class="arithmatex">\(\Gamma\cup\{\varphi\}\models\varphi\)</span>.</li>
 <li>单调性：若 <span class="arithmatex">\(\Gamma\models\varphi\)</span> 且 <span class="arithmatex">\(\Gamma\subseteq\Delta\)</span>，则 <span class="arithmatex">\(\Delta\models\varphi.\)</span></li>
 <li>传递性（切）：若 <span class="arithmatex">\(\Gamma\models\varphi\)</span> 且 <span class="arithmatex">\(\Gamma\cup\{\varphi\}\models\psi\)</span>，则<span class="arithmatex">\(\Gamma\models\psi.\)</span></li>
 </ol>
-<p><strong>命题2.1.12（语义版本演绎定理）</strong> 任给非空集合 <span class="arithmatex">\(\Gamma\subseteq\mathcal{L}_0, \varphi\in\mathcal{L}_0\)</span> ，</p>
+</div>
+<div class="admonition theorem" id="prop-2-1-12">
+<p class="admonition-title">命题2.1.12（语义版本演绎定理）</p>
+<p>任给非空集合 <span class="arithmatex">\(\Gamma\subseteq\mathcal{L}_0, \varphi\in\mathcal{L}_0\)</span> ，</p>
 <div class="arithmatex">\[
 \Gamma\models\varphi \iff\text{ 存在 } \varphi_1,\ldots,\varphi_n\in\Gamma\text{ ,}\models\varphi_1\land\ldots\land\varphi_n\to\varphi.
 \]</div>
 <p>特别地，<span class="arithmatex">\(\{\varphi\}\models\psi\iff\models\varphi\to\psi\)</span>.</p>
-<p><strong>命题2.1.13（否定转化）</strong> <span class="arithmatex">\(\Gamma\models\varphi \iff\Gamma\cup\{\neg\varphi\}\)</span> 不可满足。</p>
-<p>证明：</p>
+</div>
+<div class="admonition theorem" id="prop-2-1-13">
+<p class="admonition-title">命题2.1.13（否定转化）</p>
+<p><span class="arithmatex">\(\Gamma\models\varphi \iff\Gamma\cup\{\neg\varphi\}\)</span> 不可满足。</p>
+</div>
+<details class="proof">
+<summary>证明</summary>
 <blockquote>
 <div class="arithmatex">\[
 \begin{aligned}
@@ -1320,10 +1358,21 @@
 \end{aligned}
 \]</div>
 </blockquote>
-<p><strong>定义2.1.14（语义等值）</strong> 对于 <span class="arithmatex">\(\varphi,\psi\in\mathcal{L}_0\)</span>，<span class="arithmatex">\(\varphi\equiv\psi:\iff\{\varphi\}\models\psi\text{ 并且 }\{\psi\}\models\varphi\)</span>，或者等价地，<span class="arithmatex">\(\varphi\equiv\psi:\iff\models\varphi\leftrightarrow\psi\)</span>.</p>
-<p><strong>记号2.1.15（子公式替换）</strong>给定公式 <span class="arithmatex">\(\chi\in\mathcal{L}_0\)</span>，设 <span class="arithmatex">\(\varphi\)</span> 是 <span class="arithmatex">\(\chi\)</span> 的一个指定子公式出现。将 <span class="arithmatex">\(\chi\)</span> 中该处出现的子公式 <span class="arithmatex">\(\varphi\)</span> 全部替换为公式 <span class="arithmatex">\(\psi\)</span>，所得公式记为 <span class="arithmatex">\(\chi[\psi/\varphi].\)</span> 将 <span class="arithmatex">\(\chi\)</span> 中该处出现的子公式 <span class="arithmatex">\(\varphi\)</span> 部分替换为公式 <span class="arithmatex">\(\psi\)</span>，所得公式可记为 <span class="arithmatex">\(\chi[\psi//\varphi].\)</span> </p>
-<p><strong>定理2.1.16（语义版本替换定理）</strong> 设 <span class="arithmatex">\(\varphi,\psi,\chi\in\mathcal{L}_0\)</span>。若 <span class="arithmatex">\(\varphi\equiv\psi\)</span>，则对 <span class="arithmatex">\(\chi\)</span> 中任意指定为 <span class="arithmatex">\(\varphi\)</span> 的子公式出现，都有<span class="arithmatex">\(\chi[\psi//\varphi]\equiv\chi.\)</span> 特别地，<span class="arithmatex">\(\chi[\psi/\varphi]\equiv\chi.\)</span></p>
-<p><strong>定义 2.1.17（真值函数性与布尔联结词）</strong></p>
+</details>
+<div class="admonition definition" id="def-2-1-14">
+<p class="admonition-title">定义2.1.14（语义等值）</p>
+<p>对于 <span class="arithmatex">\(\varphi,\psi\in\mathcal{L}_0\)</span>，<span class="arithmatex">\(\varphi\equiv\psi:\iff\{\varphi\}\models\psi\text{ 并且 }\{\psi\}\models\varphi\)</span>，或者等价地，<span class="arithmatex">\(\varphi\equiv\psi:\iff\models\varphi\leftrightarrow\psi\)</span>.</p>
+</div>
+<div class="admonition definition" id="notation-2-1-15">
+<p class="admonition-title">记号2.1.15（子公式替换）</p>
+<p>给定公式 <span class="arithmatex">\(\chi\in\mathcal{L}_0\)</span>，设 <span class="arithmatex">\(\varphi\)</span> 是 <span class="arithmatex">\(\chi\)</span> 的一个指定子公式出现。将 <span class="arithmatex">\(\chi\)</span> 中该处出现的子公式 <span class="arithmatex">\(\varphi\)</span> 全部替换为公式 <span class="arithmatex">\(\psi\)</span>，所得公式记为 <span class="arithmatex">\(\chi[\psi/\varphi].\)</span> 将 <span class="arithmatex">\(\chi\)</span> 中该处出现的子公式 <span class="arithmatex">\(\varphi\)</span> 部分替换为公式 <span class="arithmatex">\(\psi\)</span>，所得公式可记为 <span class="arithmatex">\(\chi[\psi//\varphi].\)</span></p>
+</div>
+<div class="admonition theorem" id="thm-2-1-16">
+<p class="admonition-title">定理2.1.16（语义版本替换定理）</p>
+<p>设 <span class="arithmatex">\(\varphi,\psi,\chi\in\mathcal{L}_0\)</span>。若 <span class="arithmatex">\(\varphi\equiv\psi\)</span>，则对 <span class="arithmatex">\(\chi\)</span> 中任意指定为 <span class="arithmatex">\(\varphi\)</span> 的子公式出现，都有<span class="arithmatex">\(\chi[\psi//\varphi]\equiv\chi.\)</span> 特别地，<span class="arithmatex">\(\chi[\psi/\varphi]\equiv\chi.\)</span></p>
+</div>
+<div class="admonition definition" id="def-2-1-17">
+<p class="admonition-title">定义 2.1.17（真值函数性与布尔联结词）</p>
 <p>任给 <span class="arithmatex">\(n\)</span> 元真值函数 <span class="arithmatex">\(f:\mathbb{B}^n\longrightarrow\mathbb{B}\)</span>，可引入一个对应的 <span class="arithmatex">\(n\)</span> 元联结词符号 <span class="arithmatex">\(c_f\)</span>，该符号可构成公式 <span class="arithmatex">\(c_f(\varphi_1,\ldots,\varphi_n)\)</span> ，其中每个 <span class="arithmatex">\(\varphi_i\)</span> 本身也是由原子命题和联结词递归构成的公式。将公式 <span class="arithmatex">\(c_f(\varphi_1,\ldots,\varphi_n)\)</span> 的语义规定为：</p>
 <div class="arithmatex">\[
 \hat v\bigl(c_f(\varphi_1,\ldots,\varphi_n)\bigr)
@@ -1339,9 +1388,14 @@ f\bigl(\hat v(\varphi_1),\ldots,\hat v(\varphi_n)\bigr).
 <p>根据二元真值函数 <span class="arithmatex">\(f_\downarrow\)</span>，我们引入二元布尔联结词 <span class="arithmatex">\(\downarrow\)</span> ，称为“皮尔士箭头”。</p>
 </li>
 </ul>
-<p><strong>定义2.1.18（公式诱导的真值函数）</strong></p>
+</div>
+<div class="admonition definition" id="def-2-1-18">
+<p class="admonition-title">定义2.1.18（公式诱导的真值函数）</p>
 <p>给定一个有 <span class="arithmatex">\(n\)</span> 个原子命题出现的公式 <span class="arithmatex">\(\varphi\)</span> ，不妨设 <span class="arithmatex">\(\mathrm{Var}(\varphi)=\{p_i\mid i\in[n]\}\)</span>，可引入一个 <span class="arithmatex">\(n\)</span> 元真值函数 <span class="arithmatex">\(f_\varphi\)</span>， <span class="arithmatex">\(f_\varphi(x_1,\ldots,x_n)=\hat{v}(\varphi)\)</span>，其中 <span class="arithmatex">\(\hat{v}\)</span> 满足 <span class="arithmatex">\(\hat{v}(p_i)=x_i~(i\in[n])\)</span> . 根据<em>定理2.8</em>，该定义是良定义的。称 <span class="arithmatex">\(f_\varphi\)</span> 为公式 <span class="arithmatex">\(\varphi\)</span> 诱导的真值函数。</p>
-<p><strong>定义2.1.19（联结词的可定义性）</strong> 给定一个对应于真值函数 <span class="arithmatex">\(f\)</span> 的布尔联结词 <span class="arithmatex">\(c_f\)</span> ，和一个（有限或无限的）布尔联结词集 <span class="arithmatex">\(C=\{c_1,c_2,\ldots\}\)</span>。</p>
+</div>
+<div class="admonition definition" id="def-2-1-19">
+<p class="admonition-title">定义2.1.19（联结词的可定义性）</p>
+<p>给定一个对应于真值函数 <span class="arithmatex">\(f\)</span> 的布尔联结词 <span class="arithmatex">\(c_f\)</span> ，和一个（有限或无限的）布尔联结词集 <span class="arithmatex">\(C=\{c_1,c_2,\ldots\}\)</span>。</p>
 <p><span class="arithmatex">\(c_f\)</span> 可由 <span class="arithmatex">\(C\)</span> 定义 <span class="arithmatex">\(:\iff\)</span> 存在一个仅由 <span class="arithmatex">\(C\)</span> 中联结词构成的公式 <span class="arithmatex">\(\varphi\)</span> ，使得 <span class="arithmatex">\(f=f_\varphi\)</span> . </p>
 <ul>
 <li>
@@ -1387,7 +1441,10 @@ f\bigl(\hat v(\varphi_1),\ldots,\hat v(\varphi_n)\bigr).
 <p><span class="arithmatex">\(\{\downarrow\}\)</span> 可定义 <span class="arithmatex">\(\to\)</span>，<span class="arithmatex">\(\varphi_1\to\varphi_2:=\bigl((\varphi_1\downarrow\varphi_1)\downarrow\varphi_2\bigr)\downarrow\bigl((\varphi_1\downarrow\varphi_1)\downarrow\varphi_2\bigr)\)</span>.</p>
 </li>
 </ul>
-<p><strong>定义2.1.20（合取范式，CNF）</strong> 命题逻辑的合取范式由以下巴科斯-诺尔范式生成：</p>
+</div>
+<div class="admonition definition" id="def-2-1-20">
+<p class="admonition-title">定义2.1.20（合取范式，CNF）</p>
+<p>命题逻辑的合取范式由以下巴科斯-诺尔范式生成：</p>
 <div class="arithmatex">\[
 \begin{aligned}
 \varphi::=&amp;\  C\mid C\land \varphi\\
@@ -1396,7 +1453,10 @@ L::=&amp;\  p\mid\neg p
 \end{aligned}
 \]</div>
 <p>其中 <span class="arithmatex">\(p\in\Phi\)</span>.  <span class="arithmatex">\(\varphi\)</span> 是合取范式，<span class="arithmatex">\(C\)</span> 称为析取子式，<span class="arithmatex">\(L\)</span> 称为文字。</p>
-<p><strong>定义2.1.21（析取范式，DNF）</strong> 命题逻辑的析取范式由以下巴科斯-诺尔范式生成：</p>
+</div>
+<div class="admonition definition" id="def-2-1-21">
+<p class="admonition-title">定义2.1.21（析取范式，DNF）</p>
+<p>命题逻辑的析取范式由以下巴科斯-诺尔范式生成：</p>
 <div class="arithmatex">\[
 \begin{aligned}
 \varphi::=&amp;\  C\mid C\lor \varphi\\
@@ -1405,7 +1465,10 @@ L::=&amp;\  p\mid\neg p
 \end{aligned}
 \]</div>
 <p>其中 <span class="arithmatex">\(p\in\Phi\)</span>.  <span class="arithmatex">\(\varphi\)</span> 是析取范式，<span class="arithmatex">\(C\)</span> 称为合取子式，<span class="arithmatex">\(L\)</span> 称为文字。</p>
-<p><strong>定义2.1.22（否定范式，NNF）</strong> 命题逻辑的否定范式由以下巴科斯-诺尔范式生成：</p>
+</div>
+<div class="admonition definition" id="def-2-1-22">
+<p class="admonition-title">定义2.1.22（否定范式，NNF）</p>
+<p>命题逻辑的否定范式由以下巴科斯-诺尔范式生成：</p>
 <div class="arithmatex">\[
 \begin{aligned}
 \varphi::=&amp;\  L\mid L\lor \varphi\mid L\lor\varphi\\
@@ -1413,7 +1476,10 @@ L::=&amp;\  p\mid\neg p
 \end{aligned}
 \]</div>
 <p>其中 <span class="arithmatex">\(p\in\Phi\)</span>.  <span class="arithmatex">\(\varphi\)</span> 是否定范式，<span class="arithmatex">\(L\)</span> 称为文字。</p>
-<p><strong>注记2.1.23（等值演算法构造合取/析取范式）</strong> 任给公式 <span class="arithmatex">\(\varphi\in\mathcal{L}_0\)</span>。若要把 <span class="arithmatex">\(\varphi\)</span> 化为合取范式或析取范式，可反复使用<strong>语义等值</strong>和<strong>替换定理</strong>，把 <span class="arithmatex">\(\varphi\)</span> 逐步替换为语义等值的公式。常用等值式使用次序为：</p>
+</div>
+<div class="admonition remark" id="rem-2-1-23-a">
+<p class="admonition-title">注记2.1.23（等值演算法构造合取/析取范式）</p>
+<p>任给公式 <span class="arithmatex">\(\varphi\in\mathcal{L}_0\)</span>。若要把 <span class="arithmatex">\(\varphi\)</span> 化为合取范式或析取范式，可反复使用<strong>语义等值</strong>和<strong>替换定理</strong>，把 <span class="arithmatex">\(\varphi\)</span> 逐步替换为语义等值的公式。常用等值式使用次序为：</p>
 <ol>
 <li>
 <p>消去蕴含和等价（直至公式不含 <span class="arithmatex">\(\to\)</span> 和 <span class="arithmatex">\(\leftrightarrow\)</span> ）：</p>
@@ -1436,7 +1502,10 @@ L::=&amp;\  p\mid\neg p
 </li>
 </ol>
 <p>由于每一步都是语义等值替换，最终所得公式与原公式语义等值。</p>
-<p><strong>注记2.1.23（原子公式赋值法构造范式）</strong> 任给公式 <span class="arithmatex">\(\varphi\)</span>，设 <span class="arithmatex">\(\mathrm{Var}(\varphi)=\{p_1,\ldots,p_m\}\)</span>。对每个赋值 <span class="arithmatex">\(v_j\)</span>，其中 <span class="arithmatex">\(j\in[2^m]\)</span>：</p>
+</div>
+<div class="admonition remark" id="rem-2-1-23-b">
+<p class="admonition-title">注记2.1.23（原子公式赋值法构造范式）</p>
+<p>任给公式 <span class="arithmatex">\(\varphi\)</span>，设 <span class="arithmatex">\(\mathrm{Var}(\varphi)=\{p_1,\ldots,p_m\}\)</span>。对每个赋值 <span class="arithmatex">\(v_j\)</span>，其中 <span class="arithmatex">\(j\in[2^m]\)</span>：</p>
 <ul>
 <li>
 <p>若 <span class="arithmatex">\(\hat{v}_j(\varphi)=1\)</span>，对每个 <span class="arithmatex">\(i\in[m]\)</span> 取文字</p>
@@ -1464,7 +1533,10 @@ L::=&amp;\  p\mid\neg p
 </ul>
 <p>称 <span class="arithmatex">\(\bigvee_{i=1}^m L_i^j\)</span> 为一个极大项。将所有使 <span class="arithmatex">\(\varphi\)</span> 为 <span class="arithmatex">\(0\)</span> 的极大项取合取，得到 <span class="arithmatex">\(\varphi\)</span> 的合取范式，称为 <span class="arithmatex">\(\varphi\)</span> 的<strong>主合取范式</strong>。</p>
 <p>特别地，若 <span class="arithmatex">\(\varphi\)</span> 是矛盾式，则所有赋值下 <span class="arithmatex">\(\hat{v}_j(\varphi)=0\)</span>，其主析取范式为空析取，记为 <span class="arithmatex">\(\bot\)</span>；若 <span class="arithmatex">\(\varphi\)</span> 是重言式，则所有赋值下 <span class="arithmatex">\(\hat{v}_j(\varphi)=1\)</span>，其主合取范式为空合取，记为 <span class="arithmatex">\(\top\)</span>。依此法所得公式与原公式语义等值。</p>
-<p><strong>定义2.1.23（功能完全集）</strong>若布尔联结词集 <span class="arithmatex">\(C\)</span> 可定义所有非零元真值函数对应的布尔联结词，则称布尔联结词集 <span class="arithmatex">\(C\)</span> 是<strong>功能完全集</strong>。</p>
+</div>
+<div class="admonition definition" id="def-2-1-23">
+<p class="admonition-title">定义2.1.23（功能完全集）</p>
+<p>若布尔联结词集 <span class="arithmatex">\(C\)</span> 可定义所有非零元真值函数对应的布尔联结词，则称布尔联结词集 <span class="arithmatex">\(C\)</span> 是<strong>功能完全集</strong>。</p>
 <ul>
 <li>
 <p>由合取范式和析取范式的构造及等值性，<span class="arithmatex">\(\{\neg,\land,\lor\}\)</span> 是功能完全集。</p>
@@ -1473,6 +1545,7 @@ L::=&amp;\  p\mid\neg p
 <p>由联结词的可定义性，<span class="arithmatex">\(\{\neg,\land\}\)</span> 、<span class="arithmatex">\(\{\neg,\lor\}\)</span> 、<span class="arithmatex">\(\{\neg,\to\}\)</span> 、<span class="arithmatex">\(\{\to,\bot\}\)</span> 、<span class="arithmatex">\(\{\neg,\land\}\)</span> 、<span class="arithmatex">\(\{\mid\}\)</span> 、<span class="arithmatex">\(\{\downarrow\}\)</span> 是功能完全集。</p>
 </li>
 </ul>
+</div>
 
 
 
@@ -1480,6 +1553,27 @@ L::=&amp;\  p\mid\neg p
 
 
 
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="最后更新">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月23日 07:38:53 CST">2026年12月23日</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
 
 
 
