@@ -1,0 +1,145 @@
+/*
+ * 数学笔记的提示框：
+ * definition / theorem / example / remark（admonition），
+ * 以及默认收起的可折叠证明框 proof（details）。
+ *
+ * 使用 Material 自带的 admonition HTML 与排版规则，只添加类别配色和图标。
+ * 明暗主题的颜色分别定义在 :root 与 data-md-color-scheme="slate" 上。
+ */
+
+:root {
+  --math-admonition-definition-color: #1565c0;
+  --math-admonition-definition-tint: rgba(21, 101, 192, 0.12);
+  --math-admonition-theorem-color: #6a1b9a;
+  --math-admonition-theorem-tint: rgba(106, 27, 154, 0.12);
+  --math-admonition-example-color: #2e7d32;
+  --math-admonition-example-tint: rgba(46, 125, 50, 0.12);
+  --math-admonition-remark-color: #546e7a;
+  --math-admonition-remark-tint: rgba(84, 110, 122, 0.12);
+  --math-admonition-proof-color: #b45309;
+  --math-admonition-proof-tint: rgba(180, 83, 9, 0.12);
+}
+
+[data-md-color-scheme="slate"] {
+  --math-admonition-definition-color: #64b5f6;
+  --math-admonition-definition-tint: rgba(100, 181, 246, 0.14);
+  --math-admonition-theorem-color: #ce93d8;
+  --math-admonition-theorem-tint: rgba(206, 147, 216, 0.14);
+  --math-admonition-example-color: #81c784;
+  --math-admonition-example-tint: rgba(129, 199, 132, 0.14);
+  --math-admonition-remark-color: #b0bec5;
+  --math-admonition-remark-tint: rgba(176, 190, 197, 0.14);
+  --math-admonition-proof-color: #fbbf24;
+  --math-admonition-proof-tint: rgba(251, 191, 36, 0.14);
+}
+
+/* 给每类提示框选一个语义色，下面的通用规则只使用这三个局部变量。 */
+.md-typeset .admonition.definition,
+.md-typeset details.definition {
+  --math-admonition-color: var(--math-admonition-definition-color);
+  --math-admonition-tint: var(--math-admonition-definition-tint);
+  --math-admonition-icon: var(--math-admonition-icon-definition);
+}
+
+.md-typeset .admonition.theorem,
+.md-typeset details.theorem {
+  --math-admonition-color: var(--math-admonition-theorem-color);
+  --math-admonition-tint: var(--math-admonition-theorem-tint);
+  --math-admonition-icon: var(--math-admonition-icon-theorem);
+}
+
+.md-typeset .admonition.example,
+.md-typeset details.example {
+  --math-admonition-color: var(--math-admonition-example-color);
+  --math-admonition-tint: var(--math-admonition-example-tint);
+  --math-admonition-icon: var(--math-admonition-icon-example);
+}
+
+.md-typeset .admonition.remark,
+.md-typeset details.remark {
+  --math-admonition-color: var(--math-admonition-remark-color);
+  --math-admonition-tint: var(--math-admonition-remark-tint);
+  --math-admonition-icon: var(--math-admonition-icon-remark);
+}
+
+.md-typeset details.proof {
+  --math-admonition-color: var(--math-admonition-proof-color);
+  --math-admonition-tint: var(--math-admonition-proof-tint);
+  --math-admonition-icon: var(--math-admonition-icon-proof);
+}
+
+.md-typeset .admonition.definition,
+.md-typeset .admonition.theorem,
+.md-typeset .admonition.example,
+.md-typeset .admonition.remark,
+.md-typeset details.definition,
+.md-typeset details.theorem,
+.md-typeset details.example,
+.md-typeset details.remark,
+.md-typeset details.proof {
+  border-color: var(--math-admonition-color);
+}
+
+.md-typeset .admonition.definition:focus-within,
+.md-typeset .admonition.theorem:focus-within,
+.md-typeset .admonition.example:focus-within,
+.md-typeset .admonition.remark:focus-within,
+.md-typeset details.definition:focus-within,
+.md-typeset details.theorem:focus-within,
+.md-typeset details.example:focus-within,
+.md-typeset details.remark:focus-within,
+.md-typeset details.proof:focus-within {
+  box-shadow: 0 0 0 0.2rem var(--math-admonition-tint);
+}
+
+/* 手工锚点：悬停或通过 #id 跳转时，轻微提示当前框。 */
+.md-typeset :is(.admonition, details):is(.definition, .theorem, .example, .remark)[id]:is(:hover, :target) {
+  box-shadow: 0 0 0 0.2rem var(--math-admonition-tint);
+}
+
+.md-typeset .admonition.definition > .admonition-title,
+.md-typeset .admonition.theorem > .admonition-title,
+.md-typeset .admonition.example > .admonition-title,
+.md-typeset .admonition.remark > .admonition-title,
+.md-typeset details.definition > summary,
+.md-typeset details.theorem > summary,
+.md-typeset details.example > summary,
+.md-typeset details.remark > summary,
+.md-typeset details.proof > summary {
+  background-color: var(--math-admonition-tint);
+}
+
+.md-typeset .admonition.definition > .admonition-title::before,
+.md-typeset .admonition.theorem > .admonition-title::before,
+.md-typeset .admonition.example > .admonition-title::before,
+.md-typeset .admonition.remark > .admonition-title::before,
+.md-typeset details.definition > summary::before,
+.md-typeset details.theorem > summary::before,
+.md-typeset details.example > summary::before,
+.md-typeset details.remark > summary::before,
+.md-typeset details.proof > summary::before {
+  background-color: var(--math-admonition-color);
+  -webkit-mask-image: var(--math-admonition-icon);
+  mask-image: var(--math-admonition-icon);
+}
+
+.md-typeset .admonition.definition > .admonition-title::after,
+.md-typeset .admonition.theorem > .admonition-title::after,
+.md-typeset .admonition.example > .admonition-title::after,
+.md-typeset .admonition.remark > .admonition-title::after,
+.md-typeset details.definition > summary::after,
+.md-typeset details.theorem > summary::after,
+.md-typeset details.example > summary::after,
+.md-typeset details.remark > summary::after,
+.md-typeset details.proof > summary::after {
+  color: var(--math-admonition-color);
+}
+
+/* Material Design Icons（与站点所装 Material 9.7.7 自带的图标集一致）。 */
+:root {
+  --math-admonition-icon-definition: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0ibTE5IDEtNSA1djExbDUtNC41em0yIDR2MTMuNWMtMS4xLS4zNS0yLjMtLjUtMy41LS41LTEuNyAwLTQuMTUuNjUtNS41IDEuNVY2Yy0xLjQ1LTEuMS0zLjU1LTEuNS01LjUtMS41UzIuNDUgNC45IDEgNnYxNC42NWMwIC4yNS4yNS41LjUuNS4xIDAgLjE1LS4wNS4yNS0uMDVDMy4xIDIwLjQ1IDUuMDUgMjAgNi41IDIwYzEuOTUgMCA0LjA1LjQgNS41IDEuNSAxLjM1LS44NSAzLjgtMS41IDUuNS0xLjUgMS42NSAwIDMuMzUuMyA0Ljc1IDEuMDUuMS4wNS4xNS4wNS4yNS4wNS4yNSAwIC41LS4yNS41LS41VjZjLS42LS40NS0xLjI1LS43NS0yLTFNMTAgMTguNDFDOC43NSAxOC4wOSA3LjUgMTggNi41IDE4Yy0xLjA2IDAtMi4zMi4xOS0zLjUuNVY3LjEzYy45MS0uNCAyLjE0LS42MyAzLjUtLjYzczIuNTkuMjMgMy41LjYzeiIvPjwvc3ZnPg==");
+  --math-admonition-icon-theorem: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIDJhNyA3IDAgMCAxIDcgN2MwIDIuMzgtMS4xOSA0LjQ3LTMgNS43NFYxN2ExIDEgMCAwIDEtMSAxSDlhMSAxIDAgMCAxLTEtMXYtMi4yNkM2LjE5IDEzLjQ3IDUgMTEuMzggNSA5YTcgNyAwIDAgMSA3LTdNOSAyMXYtMWg2djFhMSAxIDAgMCAxLTEgMWgtNGExIDEgMCAwIDEtMS0xbTMtMTdhNSA1IDAgMCAwLTUgNWMwIDIuMDUgMS4yMyAzLjgxIDMgNC41OFYxNmg0di0yLjQyYzEuNzctLjc3IDMtMi41MyAzLTQuNThhNSA1IDAgMCAwLTUtNSIvPjwvc3ZnPg==");
+  --math-admonition-icon-example: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0ibTE0LjA2IDkgLjk0Ljk0TDUuOTIgMTlINXYtLjkyem0zLjYtNmMtLjI1IDAtLjUxLjEtLjcuMjlsLTEuODMgMS44MyAzLjc1IDMuNzUgMS44My0xLjgzYy4zOS0uMzkuMzktMS4wNCAwLTEuNDFsLTIuMzQtMi4zNGMtLjItLjItLjQ1LS4yOS0uNzEtLjI5bS0zLjYgMy4xOUwzIDE3LjI1VjIxaDMuNzVMMTcuODEgOS45NHoiLz48L3N2Zz4=");
+  --math-admonition-icon-remark: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTkgMjJhMSAxIDAgMCAxLTEtMXYtM0g0YTIgMiAwIDAgMS0yLTJWNGEyIDIgMCAwIDEgMi0yaDE2YTIgMiAwIDAgMSAyIDJ2MTJhMiAyIDAgMCAxLTIgMmgtNi4xbC0zLjcgMy43MWMtLjIuMTktLjQ1LjI5LS43LjI5em0xLTZ2My4wOEwxMy4wOCAxNkgyMFY0SDR2MTJ6TTYgN2gxMnYySDZ6bTAgNGg5djJINnoiLz48L3N2Zz4=");
+  --math-admonition-icon-proof: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0ibTIzIDEyLTIuNC0yLjguMy0zLjctMy42LS44LTEuOS0zLjJMMTIgMyA4LjYgMS41IDYuNyA0LjdsLTMuNi44LjMgMy43TDEgMTJsMi40IDIuOC0uMyAzLjcgMy42LjggMS45IDMuMkwxMiAyMWwzLjQgMS41IDEuOS0zLjIgMy42LS44LS4zLTMuN3ptLTQuMyA0LjktMi43LjYtMS40IDIuNC0yLjYtMS4xLTIuNiAxLjFMOCAxNy41bC0yLjctLjYuMi0yLjhMMy43IDEybDEuOC0yLjEtLjItMi44TDggNi41bDEuNC0yLjRMMTIgNS4ybDIuNi0xLjFMMTYgNi41bDIuNy42LS4yIDIuOCAxLjggMi4xLTEuOCAyLjF6bS0yLjEtOS4zTDE4IDlsLTggOC00LTQgMS40LTEuNCAyLjYgMi42eiIvPjwvc3ZnPg==");
+}
